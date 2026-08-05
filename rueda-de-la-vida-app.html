@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Rueda de la Vida — Auditoría de 30 días</title>
+<style>
+  :root{
+    --paper:#FAF7F1;
+    --paper-dim:#F1ECE2;
+    --ink:#1E2A22;
+    --ink-soft:#5B6459;
+    --line:#DCD5C6;
+    --c1:#6E9B2E; /* Salud Física */
+    --c2:#1E6FA8; /* Finanzas */
+    --c3:#7B4B94; /* Desarrollo Personal */
+    --c4:#E68A00; /* Propósito */
+    --c5:#D9531E; /* Relaciones */
+    --c6:#C22B6D; /* Organización */
+    --c7:#0E8E82; /* Bienestar */
+    --c8:#3B3E93; /* Vida y Experiencias */
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    min-height:100%;
+  }
+  .app{
+    max-width:760px;
+    margin:0 auto;
+    padding:28px 20px 80px;
+  }
+  .masthead{
+    text-align:center;
+    margin-bottom:20px;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+  h1.title{
+    font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+    font-weight:600;
+    font-size:32px;
+    letter-spacing:-0.01em;
+    margin:6px 0 0;
+  }
+  .subtitle{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    margin-top:6px;
+    line-height:1.5;
+  }
+
+  /* progress rail */
+  .rail{
+    display:flex;
+    gap:5px;
+    margin:26px 0 30px;
+  }
+  .rail .seg{
+    flex:1;
+    height:6px;
+    border-radius:4px;
+    background:var(--line);
+    position:relative;
+    overflow:hidden;
+    cursor:default;
+  }
+  .rail .seg.filled{background:var(--seg-color,var(--ink));}
+  .rail .seg.current{outline:2px solid var(--ink); outline-offset:2px;}
+  .rail .seg.clickable{cursor:pointer;}
+
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px;
+  }
+  @media (max-width:520px){ .card{padding:22px;} }
+
+  .area-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+  .area-icon{
+    width:46px;height:46px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--area-color);
+    flex-shrink:0;
+  }
+  .area-icon svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .area-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--area-color);font-weight:700;}
+  h2.area-title{
+    font-family:Georgia,serif;
+    font-size:24px;
+    margin:2px 0 0;
+  }
+  .lede{
+    font-size:15.5px;
+    line-height:1.65;
+    color:var(--ink);
+    margin:18px 0 22px;
+  }
+  .lede strong{font-weight:650;}
+
+  .questions{
+    list-style:none;
+    padding:0;
+    margin:0 0 22px;
+    border-top:1px solid var(--line);
+  }
+  .questions li{
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .q-text{
+    font-size:14.5px;
+    line-height:1.5;
+    display:flex;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .q-text::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--area-color);
+    margin-top:7px;
+    flex-shrink:0;
+  }
+  .q-scale{display:flex;gap:7px;padding-left:16px;flex-wrap:wrap;}
+  .q-pill{
+    width:34px;height:34px;min-width:34px;
+    padding:0;
+    border-radius:50%;
+    border:1.5px solid var(--line);
+    background:#fff;
+    font-family:inherit;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .12s ease;
+    flex:0 0 auto;
+  }
+  .q-pill:hover{border-color:var(--area-color);}
+  .q-pill.selected{
+    background:var(--area-color);
+    border-color:var(--area-color);
+    color:#fff;
+  }
+  .q-scale-caption{
+    display:flex;justify-content:space-between;
+    padding-left:16px;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    margin-top:5px;
+    max-width:380px;
+  }
+
+  .suggested-box{
+    display:flex;align-items:center;gap:12px;
+    background:#fff;
+    border:1.5px dashed var(--line);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-bottom:16px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .suggested-box .sugg-value{
+    font-family:Georgia,serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--area-color);
+    min-width:34px;
+  }
+
+  .rating-box{
+    background:var(--paper-dim);
+    border-radius:10px;
+    padding:20px 20px 16px;
+  }
+  .rating-box label{
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+    display:block;
+    margin-bottom:10px;
+    line-height:1.45;
+  }
+  .rating-row{display:flex;align-items:center;gap:16px;}
+  input[type=range]{
+    flex:1;
+    -webkit-appearance:none;
+    height:6px;
+    border-radius:4px;
+    background:linear-gradient(to right, var(--area-color) 0%, var(--area-color) var(--pct,50%), #E3DDCF var(--pct,50%), #E3DDCF 100%);
+    outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:22px;height:22px;border-radius:50%;
+    background:#fff;border:3px solid var(--area-color);
+    cursor:pointer;
+    box-shadow:0 1px 3px rgba(0,0,0,.25);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:22px;height:22px;border-radius:50%;
+    background:#fff;border:3px solid var(--area-color);
+    cursor:pointer;
+  }
+  .rating-value{
+    font-family:Georgia,serif;
+    font-size:26px;
+    min-width:38px;
+    text-align:center;
+    color:var(--area-color);
+    font-weight:700;
+  }
+
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:28px;
+  }
+  button{
+    font-family:inherit;
+    font-size:14.5px;
+    font-weight:600;
+    border-radius:8px;
+    padding:12px 22px;
+    cursor:pointer;
+    border:1.5px solid var(--ink);
+    background:var(--ink);
+    color:#fff;
+    transition:transform .08s ease, opacity .15s ease;
+  }
+  button:active{transform:scale(.97);}
+  button.ghost{
+    background:transparent;
+    color:var(--ink);
+    border-color:var(--line);
+  }
+  button.ghost:hover{border-color:var(--ink);}
+  button:disabled{opacity:.4;cursor:not-allowed;}
+  button.wide{width:100%;}
+
+  /* legend (numbered list matching the wheel badges) */
+  .legend-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin:26px 0;
+  }
+  @media (max-width:560px){.legend-grid{grid-template-columns:1fr;}}
+  .legend-item{
+    display:flex;align-items:center;gap:10px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink);
+    cursor:default;
+  }
+  .legend-item.clickable{cursor:pointer;}
+  .legend-item.clickable:hover{background:var(--paper-dim);}
+  .legend-num{
+    width:22px;height:22px;border-radius:50%;
+    background:var(--area-color);
+    color:#fff;font-size:11px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .legend-name{flex:1;line-height:1.3;}
+  .legend-score{font-family:Georgia,serif;font-weight:700;font-size:16px;color:var(--area-color);flex-shrink:0;}
+
+  /* results */
+  .wheel-wrap{display:flex;justify-content:center;margin:8px 0 20px;}
+  .wheel-wrap svg{max-width:100%;height:auto;}
+  .avg-line{
+    text-align:center;
+    margin:22px 0 4px;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .avg-line b{color:var(--ink);font-family:Georgia,serif;font-size:20px;}
+
+  /* priority screen */
+  .priority-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0;}
+  @media (max-width:520px){.priority-grid{grid-template-columns:1fr;}}
+  .priority-card{
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    cursor:pointer;
+    display:flex;align-items:center;gap:12px;
+    transition:border-color .12s ease, background .12s ease;
+  }
+  .priority-card:hover{background:var(--paper-dim);}
+  .priority-card.selected{border-color:var(--area-color);background:var(--paper-dim);}
+  .priority-card .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:var(--area-color);}
+  .priority-card .pname{font-size:13.5px;font-weight:600;flex:1;}
+  .priority-card .pscore{font-family:Georgia,serif;font-weight:700;color:var(--ink-soft);}
+
+  /* actions screen */
+  .action-list{list-style:none;padding:0;margin:20px 0;}
+  .action-list li{
+    display:flex;gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14.5px;
+    line-height:1.5;
+  }
+  .action-list li::before{
+    content:"→";
+    color:var(--area-color);
+    font-weight:700;
+    flex-shrink:0;
+  }
+  .restart-row{text-align:center;margin-top:34px;}
+  .restart-row a{color:var(--ink-soft);font-size:13px;cursor:pointer;text-decoration:underline;}
+
+  /* step animation */
+  .step-anim{animation:fadeSlideIn .32s ease both;}
+  @keyframes fadeSlideIn{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @media (prefers-reduced-motion:reduce){ .step-anim{animation:none;} }
+
+  /* progress badge */
+  .progress-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--paper-dim);
+    border-radius:999px;
+    padding:6px 14px;
+    font-size:12px;font-weight:700;
+    letter-spacing:.06em;
+    color:var(--ink);
+    margin-bottom:10px;
+  }
+  .progress-badge .badge-dot{width:8px;height:8px;border-radius:50%;background:var(--area-color);}
+
+  /* continue banner */
+  .continue-banner{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 18px;
+    margin:0 0 22px;
+    font-size:13.5px;
+    flex-wrap:wrap;
+  }
+  .continue-banner .cb-text b{font-family:Georgia,serif;}
+  .continue-banner .cb-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .continue-banner button{padding:9px 16px;font-size:13px;}
+
+  /* notes */
+  .notes-box{margin-top:14px;}
+  .notes-box label{
+    font-size:12.5px;font-weight:600;color:var(--ink-soft);
+    display:block;margin-bottom:8px;
+  }
+  .notes-box textarea{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    font-family:inherit;
+    font-size:14px;
+    color:var(--ink);
+    resize:vertical;
+    min-height:64px;
+    background:var(--paper-dim);
+  }
+  .notes-box textarea:focus{outline:2px solid var(--area-color); outline-offset:1px;}
+
+  /* connected-areas screen */
+  .connected-flow{
+    display:flex;flex-direction:column;gap:0;
+    margin:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .connected-flow .cf-row{
+    display:flex;align-items:center;gap:12px;
+    padding:11px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .connected-flow .cf-row .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+  .connected-flow .cf-row .arrow{color:var(--ink-soft);}
+
+  /* commit date */
+  .commit-date{
+    background:var(--paper-dim);
+    border-radius:10px;
+    padding:16px 18px;
+    margin:22px 0 0;
+    font-size:14px;
+    text-align:center;
+    line-height:1.6;
+  }
+  .commit-date b{font-family:Georgia,serif;font-size:16px;}
+
+  .book-note{
+    background:#fff;
+    border:1.5px dashed var(--line);
+    border-radius:10px;
+    padding:16px 18px;
+    margin:14px 0 0;
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+  .book-note b{color:var(--ink);}
+
+  /* instruction callout */
+  .instruction-callout{
+    background:var(--paper-dim);
+    border-left:4px solid var(--ink);
+    border-radius:8px;
+    padding:14px 18px;
+    margin:0 0 22px;
+    font-size:14.5px;
+    line-height:1.55;
+    color:var(--ink);
+  }
+  .instruction-callout strong{font-weight:700;}
+
+  /* ranked accordion plan */
+  .accordion-list{margin:22px 0;}
+  .accordion-card{
+    border:1px solid var(--line);
+    border-radius:10px;
+    margin-bottom:10px;
+    overflow:hidden;
+  }
+  .accordion-header{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 16px;
+    cursor:pointer;
+    background:#fff;
+  }
+  .accordion-header:hover{background:var(--paper-dim);}
+  .rank-badge{
+    width:24px;height:24px;border-radius:50%;
+    background:var(--area-color);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:700;
+    flex-shrink:0;
+  }
+  .acc-icon{
+    width:30px;height:30px;border-radius:50%;
+    background:var(--area-color);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .acc-icon svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .acc-name{flex:1;font-size:14.5px;font-weight:600;}
+  .acc-score{font-family:Georgia,serif;font-weight:700;color:var(--area-color);font-size:15px;}
+  .acc-count{font-size:11.5px;color:var(--ink-soft);background:var(--paper-dim);border-radius:999px;padding:3px 8px;}
+  .acc-chevron{display:flex;color:var(--ink-soft);flex-shrink:0;}
+  .acc-chevron svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;}
+
+  /* modal window */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(30,42,34,0.55);
+    display:flex; align-items:center; justify-content:center;
+    padding:20px;
+    z-index:1000;
+    animation:fadeIn .18s ease both;
+  }
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  .modal-box{
+    background:#fff;
+    border-radius:16px;
+    max-width:480px;
+    width:100%;
+    max-height:85vh;
+    overflow-y:auto;
+    padding:28px;
+    position:relative;
+    box-shadow:0 24px 60px rgba(0,0,0,.28);
+    animation:fadeSlideIn .22s ease both;
+  }
+  .modal-close{
+    position:absolute; top:16px; right:16px;
+    width:32px;height:32px;border-radius:50%;
+    border:1px solid var(--line);
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+  }
+  .modal-close:hover{border-color:var(--area-color);}
+  .modal-close svg{width:15px;height:15px;stroke:var(--ink);stroke-width:2;}
+  .modal-header{display:flex;align-items:center;gap:14px;margin-bottom:2px;padding-right:34px;}
+
+  /* checklist */
+  .check-list{list-style:none;padding:0;margin:20px 0;}
+  .check-list li{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14.5px;
+    line-height:1.5;
+    cursor:pointer;
+  }
+  .check-list li.done{color:var(--ink-soft);}
+  .check-list li.done span.txt{text-decoration:line-through;}
+  .check-box{
+    width:19px;height:19px;border-radius:5px;
+    border:1.5px solid var(--line);
+    flex-shrink:0;margin-top:1px;
+    display:flex;align-items:center;justify-content:center;
+    background:#fff;
+  }
+  .check-list li.done .check-box{background:var(--area-color);border-color:var(--area-color);}
+  .check-box svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none;display:none;}
+  .check-list li.done .check-box svg{display:block;}
+  .check-progress{
+    text-align:center;font-size:13px;color:var(--ink-soft);margin-top:-6px;margin-bottom:6px;
+  }
+
+  /* export */
+  .export-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+  .export-row button{padding:9px 16px;font-size:13px;}
+
+  /* ================================================================
+     AUTOCONCEPTO — "El Espejo Interior"
+     Módulo independiente, paleta y tipografía propias (ciruela/índigo)
+     para que nunca se confunda visualmente con la Rueda de la Vida.
+     ================================================================ */
+  :root{
+    --sc-ink:#241A33;
+    --sc-ink-soft:#6B5F80;
+    --sc-line:#DCD3E8;
+    --sc-accent:#5B3E8C;
+    --sc-accent-soft:#8A6FB8;
+    --sc-paper:#F7F4FB;
+    --sc-paper-dim:#EFE9F7;
+  }
+
+  .sc-entry-card{
+    margin-top:18px;
+    border:1.5px solid var(--sc-line);
+    border-radius:12px;
+    padding:18px 20px;
+    background:linear-gradient(135deg, var(--sc-paper) 0%, #fff 100%);
+    display:flex;align-items:center;gap:14px;
+    cursor:pointer;
+    transition:border-color .15s ease, transform .1s ease;
+  }
+  .sc-entry-card:hover{border-color:var(--sc-accent-soft); transform:translateY(-1px);}
+  .sc-entry-icon{
+    width:42px;height:42px;border-radius:50%;
+    background:var(--sc-accent);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .sc-entry-icon svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .sc-entry-text{flex:1;}
+  .sc-entry-title{font-family:Georgia,serif;font-size:15.5px;font-weight:700;color:var(--sc-ink);margin-bottom:2px;}
+  .sc-entry-sub{font-size:12.5px;color:var(--sc-ink-soft);line-height:1.45;}
+  .sc-entry-arrow{color:var(--sc-accent-soft);flex-shrink:0;}
+  .sc-entry-arrow svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;}
+
+  .sc-app .card{border-color:var(--sc-line);}
+  .sc-eyebrow{
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--sc-accent);font-weight:700;
+  }
+  .sc-title{
+    font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:30px;
+    color:var(--sc-ink);
+    letter-spacing:-.01em;
+    margin:6px 0 0;
+  }
+  .sc-subtitle{color:var(--sc-ink-soft);font-size:14.5px;margin-top:8px;line-height:1.6;}
+  .sc-quote{
+    font-family:Georgia,serif;font-style:italic;
+    font-size:15px;line-height:1.6;color:var(--sc-ink);
+    background:var(--sc-paper-dim);
+    border-left:3px solid var(--sc-accent);
+    border-radius:6px;
+    padding:14px 18px;
+    margin:20px 0;
+  }
+  .sc-back{
+    background:none;border:none;color:var(--sc-ink-soft);
+    font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+    padding:4px 0;margin-bottom:14px;
+  }
+  .sc-back:hover{color:var(--sc-accent);}
+  .sc-back svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;}
+
+  .sc-group{margin:26px 0;}
+  .sc-group-head{
+    display:flex;align-items:center;gap:9px;
+    margin-bottom:12px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--sc-line);
+  }
+  .sc-group-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;background:var(--area-color, var(--sc-accent));}
+  .sc-group-name{font-family:Georgia,serif;font-size:14.5px;font-weight:700;color:var(--sc-ink);}
+
+  .sc-item{margin-bottom:20px;}
+  .sc-item-label{font-size:14.5px;font-weight:600;color:var(--sc-ink);margin-bottom:10px;display:flex;align-items:center;gap:10px;line-height:1.4;}
+  .sc-num-badge{
+    flex:0 0 auto;
+    width:24px;height:24px;border-radius:50%;
+    background:var(--area-color, var(--sc-accent));
+    color:#fff;font-family:var(--sans, inherit);font-size:11px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .sc-item-prompt{font-size:12.5px;color:var(--sc-ink-soft);line-height:1.5;margin-bottom:10px;}
+  .sc-dots{display:flex;gap:6px;flex-wrap:wrap;}
+  .sc-dot{
+    width:28px;height:28px;min-width:28px;border-radius:50%;
+    border:1.5px solid var(--sc-line);
+    background:#fff;
+    padding:0;
+    font-family:inherit;font-size:12px;font-weight:600;
+    color:var(--sc-ink-soft);
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .12s ease;
+    flex:0 0 auto;
+  }
+  .sc-dot:hover{border-color:var(--area-color, var(--sc-accent));}
+  .sc-dot.selected{
+    background:var(--area-color, var(--sc-accent));
+    border-color:var(--area-color, var(--sc-accent));
+    color:#fff;
+    transform:scale(1.06);
+  }
+  .sc-scale-caption{
+    display:flex;justify-content:space-between;
+    font-size:10.5px;color:var(--sc-ink-soft);
+    margin-top:5px;max-width:320px;
+  }
+
+  .sc-progress-note{
+    text-align:center;font-size:12.5px;color:var(--sc-ink-soft);
+    margin:18px 0 0;
+  }
+
+  /* Mirror grid — results */
+  .sc-clarity{
+    text-align:center;
+    margin:6px 0 26px;
+  }
+  .sc-clarity-num{
+    font-family:Georgia,serif;font-weight:700;font-style:italic;
+    font-size:44px;color:var(--sc-accent);line-height:1;
+  }
+  .sc-clarity-label{font-size:13.5px;color:var(--sc-ink-soft);margin-top:6px;}
+
+  .sc-mirror-group{margin:22px 0;}
+  .sc-mirror-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(120px,1fr));
+    gap:10px;
+  }
+  .sc-tile{
+    border-radius:10px;
+    padding:14px 12px;
+    min-height:88px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    border:1px solid rgba(0,0,0,.04);
+    position:relative;
+    overflow:hidden;
+  }
+  .sc-tile::before{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(160deg, rgba(255,255,255,.5), rgba(255,255,255,0) 60%);
+    pointer-events:none;
+  }
+  .sc-tile-label{font-size:11.5px;font-weight:700;line-height:1.3;color:var(--tile-ink,#fff);position:relative;display:flex;gap:6px;align-items:flex-start;}
+  .sc-tile-num{flex:0 0 auto;opacity:.75;font-weight:600;}
+  .sc-tile-value{font-family:Georgia,serif;font-weight:700;font-size:20px;color:var(--tile-ink,#fff);position:relative;}
+
+  .sc-focus-list{list-style:none;padding:0;margin:16px 0 0;}
+  .sc-focus-list li{
+    border:1px solid var(--sc-line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    background:#fff;
+  }
+  .sc-focus-name{
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:Georgia,serif;font-weight:700;font-size:14.5px;color:var(--sc-ink);
+    margin-bottom:6px;
+  }
+  .sc-focus-name .val{color:var(--sc-accent);}
+  .sc-focus-prompt{font-size:13px;color:var(--sc-ink-soft);line-height:1.5;}
+
+  .sc-reflection{margin-top:26px;}
+  .sc-reflection label{
+    font-size:12.5px;font-weight:600;color:var(--sc-ink-soft);
+    display:block;margin-bottom:8px;
+  }
+  .sc-reflection textarea{
+    width:100%;border:1px solid var(--sc-line);border-radius:10px;
+    padding:12px 14px;font-family:inherit;font-size:14px;color:var(--sc-ink);
+    resize:vertical;min-height:70px;background:var(--sc-paper-dim);
+  }
+  .sc-reflection textarea:focus{outline:2px solid var(--sc-accent-soft); outline-offset:1px;}
+
+  .sc-textarea-input{
+    width:100%;border:1px solid var(--sc-line);border-radius:10px;
+    padding:12px 14px;font-family:inherit;font-size:14px;color:var(--sc-ink);
+    resize:vertical;min-height:56px;background:#fff;
+    margin-top:2px;
+  }
+  .sc-textarea-input:focus{outline:2px solid var(--sc-accent-soft); outline-offset:1px;}
+
+  .sc-thermo-box{
+    background:var(--sc-paper-dim);
+    border:1px solid var(--sc-line);
+    border-radius:12px;
+    padding:20px 22px;
+    margin:8px 0 22px;
+  }
+  .sc-thermo-row{display:flex;justify-content:space-between;align-items:center;}
+  .sc-thermo-label{font-size:13px;font-weight:600;color:var(--sc-ink);}
+  .sc-thermo-value{font-family:Georgia,serif;font-weight:700;font-size:17px;color:var(--sc-accent);}
+  .sc-thermo-value.muted{color:var(--sc-ink-soft);}
+  .sc-slider{
+    width:100%;
+    -webkit-appearance:none;appearance:none;
+    height:8px;border-radius:4px;
+    margin:10px 0 0;
+    background:linear-gradient(90deg, var(--sc-accent) 0%, var(--sc-accent) var(--pct,50%), #E4DAF2 var(--pct,50%), #E4DAF2 100%);
+    cursor:pointer;
+  }
+  .sc-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:20px;height:20px;border-radius:50%;
+    background:#fff;border:2.5px solid var(--sc-accent);
+    box-shadow:0 1px 4px rgba(0,0,0,.2);
+    cursor:pointer;
+  }
+  .sc-slider::-moz-range-thumb{
+    width:20px;height:20px;border-radius:50%;
+    background:#fff;border:2.5px solid var(--sc-accent);
+    cursor:pointer;
+  }
+  .sc-thermo-track{
+    height:8px;border-radius:4px;background:#E4DAF2;
+    margin-top:8px;overflow:hidden;
+  }
+  .sc-thermo-fill{
+    height:100%;
+    background:linear-gradient(90deg, #C9A24B, #B4863C);
+    transition:width .25s ease;
+  }
+  .sc-thermo-caption{
+    font-size:12.5px;color:var(--sc-ink-soft);font-style:italic;
+    margin:12px 0 0;text-align:center;
+  }
+
+  .sc-reframe{
+    max-height:0; overflow:hidden;
+    opacity:0;
+    transition:max-height .3s ease, opacity .3s ease, margin .3s ease;
+    border-radius:8px;
+    background:#fff;
+    border:1px dashed var(--sc-accent-soft);
+    font-size:13px; color:var(--sc-ink);
+    display:flex; gap:8px; align-items:baseline; flex-wrap:wrap;
+  }
+  .sc-reframe.show{
+    max-height:120px; opacity:1;
+    margin-top:10px;
+    padding:10px 14px;
+  }
+  .sc-reframe-tag{
+    font-family:var(--sans-utility,inherit);
+    font-size:10px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--sc-accent); font-weight:700; flex:0 0 auto;
+  }
+
+  .sc-btn{
+    font-family:inherit;font-size:14.5px;font-weight:600;
+    border-radius:8px;padding:12px 22px;cursor:pointer;
+    border:1.5px solid var(--sc-accent);
+    background:var(--sc-accent);color:#fff;
+    transition:transform .08s ease, opacity .15s ease;
+  }
+  .sc-btn:active{transform:scale(.97);}
+  .sc-btn.ghost{background:transparent;color:var(--sc-accent);border-color:var(--sc-line);}
+  .sc-btn.ghost:hover{border-color:var(--sc-accent);}
+
+  @media (max-width:420px){
+    .sc-dots{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; max-width:270px;}
+    .sc-dot{width:100%;height:34px;min-width:0;font-size:12px;}
+    .sc-scale-caption{max-width:270px;}
+    .q-scale{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; max-width:270px; padding-left:0;}
+    .q-pill{width:100%;height:34px;min-width:0;font-size:12px;}
+    .q-scale-caption{padding-left:0;}
+  }
+
+  /* ================================================================
+     REPORTE IMPRIMIBLE — usado para "Descargar todo en PDF"
+     Se genera en una pestaña nueva con la función nativa Imprimir
+     del navegador (Guardar como PDF), así no depende de ninguna
+     librería externa ni de conexión a internet.
+     ================================================================ */
+  .pr-page{
+    font-family: Georgia, "Times New Roman", serif;
+    color:#241A33;
+    max-width:720px;
+    margin:0 auto;
+    padding:20px 0;
+  }
+  .pr-header{ text-align:center; margin-bottom:28px; }
+  .pr-title{ font-size:26px; font-weight:700; margin:0 0 4px; }
+  .pr-subtitle{ font-size:13px; color:#6B5F80; }
+  .pr-date{ font-size:11px; color:#9A8FAE; margin-top:4px; }
+  .pr-h2{
+    font-size:18px; font-weight:700; color:#5B3E8C;
+    border-bottom:1.5px solid #DCD3E8; padding-bottom:6px;
+    margin:30px 0 14px;
+    break-after:avoid; page-break-after:avoid;
+  }
+  .pr-h3{ font-size:14px; font-weight:700; margin:16px 0 6px; }
+  .pr-wheel{ text-align:center; margin:10px 0 18px; }
+  .pr-wheel svg{ width:280px; height:280px; }
+  .pr-avg{ text-align:center; font-size:13px; margin-bottom:6px; }
+  .pr-table{ width:100%; border-collapse:collapse; font-size:12.5px; margin-bottom:10px; }
+  .pr-table td{ padding:6px 4px; border-bottom:1px solid #EDE7DC; vertical-align:top; }
+  .pr-table td.pr-num{ width:24px; color:#B4863C; font-weight:700; }
+  .pr-table td.pr-val{ width:50px; text-align:right; font-weight:700; }
+  .pr-note{ font-size:11.5px; color:#6B5F80; font-style:italic; margin:2px 0 8px 24px; }
+  .pr-block{ margin-bottom:14px; break-inside:avoid; page-break-inside:avoid; }
+  .pr-actions{ margin:4px 0 14px 20px; padding:0; font-size:12px; }
+  .pr-actions li{ margin-bottom:3px; }
+  .pr-conclusion{ font-size:13px; line-height:1.7; background:#F7F4FB; border-radius:8px; padding:16px 18px; margin-top:8px; }
+  .pr-quote{ font-style:italic; color:#5B3E8C; font-size:12.5px; margin:6px 0 10px; }
+  .pr-footer{ text-align:center; font-size:10.5px; color:#B0A8C0; margin-top:30px; }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+const STORAGE_KEY = "rueda-vida:progress";
+const hasWindowStorage = typeof window!=="undefined" && !!window.storage;
+let hasLocalStorage = false;
+try{
+  if(typeof window!=="undefined" && window.localStorage){
+    const t = "__rv_test__";
+    window.localStorage.setItem(t,"1");
+    window.localStorage.removeItem(t);
+    hasLocalStorage = true;
+  }
+}catch(e){ hasLocalStorage = false; }
+
+async function saveState(){
+  if(!hasWindowStorage && !hasLocalStorage) return;
+  try{
+    const payload = {
+      ratings:state.ratings, touched:state.touched, notes:state.notes,
+      answers:state.answers, sliderTouched:state.sliderTouched,
+      checked:state.checked, expanded:state.expanded,
+      areaIndex:state.areaIndex, step: (state.step==="intro"?"intro":state.step),
+      lastSaved:new Date().toISOString(), reachedResults: state.reachedResults,
+      scRatings: state.scRatings, scReflection: state.scReflection,
+      miedosPattern: state.miedosPattern, miedosNoPuedo: state.miedosNoPuedo,
+      miedosTengoQue: state.miedosTengoQue, miedosIdealSelf: state.miedosIdealSelf,
+      miedosAutoestimaSlider: state.miedosAutoestimaSlider
+    };
+    const json = JSON.stringify(payload);
+    if(hasWindowStorage){ await window.storage.set(STORAGE_KEY, json, false); }
+    else if(hasLocalStorage){ window.localStorage.setItem(STORAGE_KEY, json); }
+  }catch(e){ /* storage unavailable, fail silently */ }
+}
+
+async function loadSavedProgress(){
+  if(!hasWindowStorage && !hasLocalStorage) return null;
+  try{
+    if(hasWindowStorage){
+      const res = await window.storage.get(STORAGE_KEY, false);
+      if(!res || !res.value) return null;
+      return JSON.parse(res.value);
+    } else if(hasLocalStorage){
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if(!raw) return null;
+      return JSON.parse(raw);
+    }
+    return null;
+  }catch(e){ return null; }
+}
+
+async function clearSavedProgress(){
+  if(!hasWindowStorage && !hasLocalStorage) return;
+  try{
+    if(hasWindowStorage){ await window.storage.delete(STORAGE_KEY, false); }
+    else if(hasLocalStorage){ window.localStorage.removeItem(STORAGE_KEY); }
+  }catch(e){}
+}
+
+const AREAS = [
+  {
+    key:"salud", name:"Salud Física", short:"Salud", color:"var(--c1)", colorHex:"#6E9B2E",
+    icon:'<svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M2 9v6M22 9v6M4 12h16"/></svg>',
+    lede:"La salud física es la base de todo lo demás. Antes de pensar en ganar más dinero o alcanzar grandes objetivos, necesitas <strong>energía</strong>: la capacidad de tu cuerpo para permitirte hacer lo que deseas. Cuando la descuidas, todo lo demás empieza a resentirse.",
+    questions:[
+      "¿Realizas entrenamiento de fuerza al menos tres veces por semana?",
+      "¿Consideras que tienes una alimentación baja en azúcar y harina refinada la mayor parte del tiempo?",
+      "¿Duermes entre siete y ocho horas seguidas la mayoría de las noches, sin despertarte constantemente?",
+      "¿Cómo describirías tu nivel de energía durante un día normal?"
+    ],
+    actions:[
+      "Entrena fuerza al menos tres veces por semana.",
+      "Muévete más durante el día: elige las gradas, camina distancias cortas y evita el carro cuando no sea necesario.",
+      "Agenda tus entrenamientos como compromisos importantes e inamovibles.",
+      "Reduce el azúcar y la harina refinada; prioriza alimentos naturales y suficiente proteína.",
+      "Planifica tus comidas con anticipación para evitar decisiones impulsivas cuando tengas hambre.",
+      "Prepara un shot antiinflamatorio (jengibre, cúrcuma y limón) como parte de tu rutina diaria.",
+      "Calcula tu hora de dormir según tu hora de despertarte, para asegurar entre siete y ocho horas de descanso.",
+      "Evita las luces blancas y las pantallas al menos 30 minutos antes de dormir.",
+      "Hazte un chequeo médico general si no te has hecho uno en el último año.",
+      "Lleva un registro simple de tu entrenamiento y tu sueño para notar patrones."
+    ]
+  },
+  {
+    key:"finanzas", name:"Finanzas", short:"Finanzas", color:"var(--c2)", colorHex:"#1E6FA8",
+    icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1-3 2.3c0 3 6 1.5 6 4.4 0 1.4-1.3 2.5-3 2.5s-3-1-3-2.5"/></svg>',
+    lede:"El dinero no compra la felicidad, pero sí puede darte tranquilidad, libertad para decidir y más oportunidades para vivir la vida que deseas. Una buena salud financiera no significa ser millonario, significa tener el control de tu dinero en lugar de vivir controlado por él.",
+    questions:[
+      "¿Sabes exactamente cuánto dinero recibes y cuánto gastas cada mes?",
+      "¿Ahorras o inviertes de forma constante todos los meses?",
+      "¿Tienes tus deudas bajo control y las pagas sin atrasos?",
+      "¿Podrías afrontar un gasto inesperado sin endeudarte?"
+    ],
+    actions:[
+      "Haz un presupuesto mensual y revisa en qué se está yendo tu dinero.",
+      "Elimina gastos que no aportan valor real.",
+      "Ahorra antes de comenzar a gastar.",
+      "Dedica unos minutos cada semana a aprender sobre finanzas personales.",
+      "Busca nuevas maneras de aumentar tus ingresos mediante habilidades, proyectos u oportunidades.",
+      "Crea un fondo de emergencia equivalente a uno o tres meses de gastos.",
+      "Automatiza tus ahorros o inversiones para que no dependan de tu fuerza de voluntad.",
+      "Revisa tus suscripciones y cancela las que ya no uses.",
+      "Define una meta financiera concreta para los próximos 12 meses.",
+      "Haz abonos extra a una de tus deudas y elimínala antes de tiempo."
+    ]
+  },
+  {
+    key:"desarrollo", name:"Desarrollo Personal", short:"Desarrollo", color:"var(--c3)", colorHex:"#7B4B94",
+    icon:'<svg viewBox="0 0 24 24"><path d="M12 4v16M6 6.5C4 7.5 4 16.5 6 17.5c2 1 4.5-.5 6-1.5M18 6.5c2 1 2 10 0 11-2 1-4.5-.5-6-1.5"/></svg>',
+    lede:"La persona en la que te conviertas determinará la vida que tendrás. Desarrollarte implica aprender a gestionar tus emociones, cumplir tu palabra, adaptarte a los cambios y responder mejor ante los desafíos. La introspección convierte la información en transformación.",
+    questions:[
+      "¿Dedicas tiempo cada semana a aprender algo nuevo mediante lecturas, podcasts, cursos o formaciones?",
+      "¿Trabajas activamente en desarrollar habilidades como disciplina, comunicación o inteligencia emocional?",
+      "¿Aprendes de tus errores y buscas soluciones en lugar de culpar únicamente a las circunstancias?",
+      "¿Dedicas tiempo a analizar tus pensamientos, emociones, hábitos y comportamientos?"
+    ],
+    actions:[
+      "Investiga y lee sobre los temas que necesitas mejorar.",
+      "Escucha podcasts o audiolibros mientras conduces, entrenas o realizas tareas.",
+      "Dedica unos minutos cada semana a analizar tus reacciones, aprendizajes y comportamientos.",
+      "Trabaja conscientemente en la disciplina, la comunicación y la inteligencia emocional.",
+      "Aplica lo que aprendes en lugar de limitarte a consumir información.",
+      "Lleva un registro de tus aprendizajes y decisiones importantes.",
+      "Pide retroalimentación honesta a alguien de confianza sobre tus áreas de mejora.",
+      "Elige una habilidad específica para desarrollar este mes y practícala de forma constante.",
+      "Identifica una creencia limitante y cuestiona si realmente es cierta.",
+      "Sal de tu zona de confort al menos una vez por semana con un pequeño reto."
+    ]
+  },
+  {
+    key:"proposito", name:"Propósito y Espiritualidad", short:"Propósito", color:"var(--c4)", colorHex:"#E68A00",
+    icon:'<svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="1.5"/><path d="M9 8V6.5C9 5.1 10.1 4 11.5 4h1C13.9 4 15 5.1 15 6.5V8M4 13h16"/></svg>',
+    lede:"Todos necesitamos una razón para levantarnos cada mañana y una forma de vivir alineada con quienes somos. El propósito te ayuda a saber hacia dónde quieres ir; la espiritualidad —tu conexión contigo mismo y con tus valores, no atada a una religión específica— te ayuda a recorrer ese camino con equilibrio.",
+    questions:[
+      "¿Tienes claro qué actividad, proyecto o causa le da sentido y dirección a tu vida?",
+      "¿Utilizas tus talentos y fortalezas para aportar valor a otras personas?",
+      "¿Dedicas tiempo a fortalecer tu conexión interior mediante prácticas como la oración, la meditación, la gratitud o la reflexión?",
+      "¿Sientes que la forma en que vives está alineada con tus valores, principios y la persona que quieres llegar a ser?"
+    ],
+    actions:[
+      "Escribe en qué actividades tienes talento y cómo podrías desarrollarlas o utilizarlas para aportar valor al mundo.",
+      "Identifica una forma concreta en la que puedes servir o aportar a otros esta semana.",
+      "Prueba actividades nuevas y observa cuáles despiertan tu interés y sentido de propósito.",
+      "Toma algún momento de la semana para desarrollar aquello que te conecta con tu propósito.",
+      "Dedica un momento del día o de la semana a la oración, la meditación o la reflexión espiritual.",
+      "Rodéate de personas que te inspiren y amplíen tu perspectiva.",
+      "Escribe tres cosas por las que te sientes agradecido cada semana.",
+      "Dedica tiempo a una causa o actividad que sientas que aporta valor a otros.",
+      "Revisa si tus decisiones diarias reflejan tus valores y tu propósito.",
+      "Aparta un momento a la semana sin pantallas para reflexionar en silencio y agradecer."
+    ]
+  },
+  {
+    key:"relaciones", name:"Relaciones", short:"Relaciones", color:"var(--c5)", colorHex:"#D9531E",
+    icon:'<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6M14.5 20c0-2.6 1.7-4.6 4-5.3"/></svg>',
+    lede:"Las personas que te rodean influyen profundamente en la vida que construyes: tu manera de pensar, tus decisiones y tu respuesta ante los problemas. Las relaciones no se miden por cuántas personas conoces, sino por la calidad de los vínculos que construyes.",
+    questions:[
+      "¿Las personas con las que pasas más tiempo aportan paz, apoyo y crecimiento a tu vida?",
+      "¿Tienes relaciones en las que puedes ser tú mismo, comunicarte con confianza y sentirte escuchado?",
+      "¿Sabes poner límites cuando una relación deja de ser sana o no coincide con tus valores?",
+      "¿Dedicas tiempo a cuidar las relaciones que realmente son importantes para ti?"
+    ],
+    actions:[
+      "Comparte nuevas experiencias con las personas cercanas a ti; eso fortalece la conexión.",
+      "Aprende a poner límites cuando una relación deja de aportar paz.",
+      "Acércate a personas cuyos valores y hábitos admires.",
+      "Escucha con atención antes de responder.",
+      "Pregúntate si tú también eres la clase de persona con la que te gustaría relacionarte.",
+      "Organiza un encuentro o llamada con alguien importante para ti esta semana.",
+      "Practica expresar aprecio o gratitud a las personas cercanas con más frecuencia.",
+      "Resuelve un conflicto pendiente en lugar de evitarlo.",
+      "Reduce el tiempo en redes sociales: dan una falsa sensación de conexión que no reemplaza las relaciones reales.",
+      "Sé honesto sobre lo que necesitas en tus relaciones más cercanas."
+    ]
+  },
+  {
+    key:"organizacion", name:"Organización y Gestión del Tiempo", short:"Organización", color:"var(--c6)", colorHex:"#C22B6D",
+    icon:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>',
+    lede:"Todos tenemos las mismas 24 horas, la diferencia está en cómo las usamos. Organizarte no significa tener una agenda perfecta, significa administrar tu tiempo de acuerdo con tus verdaderas prioridades. Cuando dices que no tienes tiempo, otra actividad ocupó ese espacio.",
+    questions:[
+      "¿Planificas tus días o semanas y sabes cuáles son tus prioridades?",
+      "¿Dedicas la mayor parte de tu tiempo a actividades que te acercan a tus objetivos?",
+      "¿Cumples los compromisos que haces contigo sin procrastinar constantemente?",
+      "¿Mantienes un buen equilibrio entre trabajo, descanso y tiempo personal?"
+    ],
+    actions:[
+      "Planifica tu semana el lunes a primera hora.",
+      "Recuerda que una pequeña parte de tus acciones produce gran parte de tus resultados; identifica cuáles impactan más tu objetivo principal y dales prioridad.",
+      "Reduce el tiempo en el celular y las distracciones innecesarias.",
+      "Protege espacio para lo que realmente quieres construir.",
+      "Revisa semanalmente qué funcionó y qué necesitas ajustar.",
+      "Usa bloques de tiempo dedicados a una sola tarea, sin multitarea.",
+      "Define tus tres prioridades del día antes de empezarlo.",
+      "Aprende a decir que no a lo que no se alinea con tus objetivos.",
+      "Elimina o delega tareas que no requieren que las hagas tú.",
+      "Establece una hora fija para cerrar el día laboral y descansar."
+    ]
+  },
+  {
+    key:"autoestima", name:"Autoestima e Imagen Personal", short:"Autoestima", color:"var(--c7)", colorHex:"#0E8E82",
+    icon:'<svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="16" rx="6"/><path d="M12 19v2M9 21h6"/></svg>',
+    lede:"La forma en que te ves influye en la forma en que vives. La autoestima es la confianza y el respeto que desarrollas hacia ti mismo; la imagen personal es la forma en que proyectas esa confianza al mundo. Cuando tu mundo interior cambia, tu mundo exterior comienza a reflejarlo.",
+    questions:[
+      "¿Te sientes orgulloso de la persona que eres y reconoces tu valor sin depender constantemente de la aprobación de los demás?",
+      "¿Te hablas con respeto y eres amable contigo mismo cuando cometes un error o las cosas no salen como esperabas?",
+      "¿Dedicas tiempo a cuidar tu apariencia personal (rostro, cabello, uñas, higiene, etc.) como una forma de sentirte bien contigo mismo?",
+      "¿Sueles elegir conscientemente cómo vas a vestirte y la imagen que quieres proyectar, o normalmente te pones lo primero que encuentras sin darle importancia?"
+    ],
+    actions:[
+      "Cuida tu higiene, tu piel y tu cabello como un acto diario de respeto hacia ti mismo.",
+      "Elige conscientemente cómo vestirte en lugar de ponerte lo primero que encuentres.",
+      "Practica hablarte con la misma amabilidad con la que le hablarías a alguien que quieres.",
+      "Identifica y cuestiona los pensamientos negativos que tienes sobre ti mismo.",
+      "Celebra tus logros, por pequeños que parezcan, en lugar de minimizarlos.",
+      "Rodéate de espacios y personas que te hagan sentir bien contigo mismo.",
+      "Cuida tu postura: camina y siéntate con la confianza de quien se respeta.",
+      "Deja de compararte con los demás en redes sociales; enfócate en tu propio progreso.",
+      "Aprende a merecer: si alguien te hace un cumplido o te regala algo, acéptalo sin necesidad de devolverlo.",
+      "Reconoce en voz alta algo que admires de ti mismo, aunque te cueste."
+    ]
+  },
+  {
+    key:"vida", name:"Diversión y Experiencias", short:"Experiencias", color:"var(--c8)", colorHex:"#3B3E93",
+    icon:'<svg viewBox="0 0 24 24"><path d="M2 16l7-2.3L14.5 3 17 4l-3.5 11.2L21 13l1 2-8 4-3 3-1-4-6-1z"/></svg>',
+    lede:"La vida está hecha para vivirse. Puedes caer en la rutina y posponer aquello que realmente quieres experimentar diciendo «algún día». Pero la vida no comienza cuando todo esté resuelto: está ocurriendo ahora.",
+    questions:[
+      "¿Tienes claro qué actividades, hobbies o experiencias disfrutas realmente?",
+      "¿Reservas tiempo semanal o mensualmente para realizarlas?",
+      "¿Tus sueños personales tienen un plan y una fecha, o siguen siendo ilusiones para «algún día»?",
+      "¿Sientes que estás viviendo la vida que deseas o solo cumpliendo con tus responsabilidades?"
+    ],
+    actions:[
+      "Usa parte de tu tiempo libre para divertirte, no solo para descansar o adelantar trabajo.",
+      "Descubre o retoma hobbies que te hagan sentir conectado contigo.",
+      "Convierte tus sueños personales en proyectos con fecha.",
+      "Sal de la rutina y prueba experiencias nuevas.",
+      "Pregúntate con frecuencia si realmente estás viviendo una vida que disfrutas.",
+      "Planifica una salida o actividad divertida para este mes.",
+      "Aparta un presupuesto, aunque sea pequeño, para experiencias que disfrutes.",
+      "Invita a alguien a compartir una experiencia nueva contigo.",
+      "Haz una lista de lugares o actividades que quieras probar «algún día» y elige una para hacerla pronto.",
+      "Desconéctate del trabajo por completo al menos un día a la semana."
+    ]
+  }
+];
+
+// ============================================================
+// AUTOCONCEPTO — creencias sobre ti mismo, agrupadas dentro
+// de las áreas de la Rueda de la Vida a las que pertenecen.
+// ============================================================
+const SELF_CONCEPTS = [
+  { id:"disciplina",          areaKey:"salud",       label:"Soy una persona disciplinada." },
+  { id:"imagen-fisica",       areaKey:"salud",       label:"Me gusta cómo me veo físicamente." },
+  { id:"cuanto-ganar",        areaKey:"finanzas",    label:"Merezco ganar más de lo que gano hoy." },
+  { id:"ingresos-tendencia",  areaKey:"finanzas",    label:"Creo que mis ingresos van a crecer en el futuro cercano." },
+  { id:"creatividad",         areaKey:"desarrollo",  label:"Soy una persona creativa." },
+  { id:"hablar-publico",      areaKey:"desarrollo",  label:"Soy capaz de hablar bien frente a otros." },
+  { id:"memoria",             areaKey:"desarrollo",  label:"Tengo buena memoria." },
+  { id:"aprender",            areaKey:"desarrollo",  label:"Aprendo con facilidad cosas nuevas." },
+  { id:"matematicas",         areaKey:"desarrollo",  label:"Se me dan bien los números." },
+  { id:"liderazgo",           areaKey:"desarrollo",  label:"Soy capaz de guiar o liderar a otros." },
+  { id:"inspirar-ayudar",     areaKey:"proposito",   label:"Soy capaz de inspirar o ayudar a los demás." },
+  { id:"conocer-gente",       areaKey:"relaciones",  label:"Causo una buena impresión en las personas que acabo de conocer." },
+  { id:"pareja",              areaKey:"relaciones",  label:"Soy una buena pareja para quien está conmigo." },
+  { id:"padre-madre",         areaKey:"relaciones",  label:"Creo que soy (o sería) un buen padre o madre." },
+  { id:"amistad",             areaKey:"relaciones",  label:"Soy un amigo o amiga en quien se puede confiar." },
+  { id:"gestion-tiempo",      areaKey:"organizacion",label:"Administro bien mi tiempo." },
+  { id:"organizado",          areaKey:"organizacion",label:"Soy una persona organizada." },
+  { id:"productividad",       areaKey:"organizacion",label:"Soy productivo o productiva." },
+  { id:"creer-lograr",        areaKey:"autoestima",  label:"Creo que puedo lograr cualquier cosa que me proponga." },
+  { id:"creer-atractivo",     areaKey:"autoestima",  label:"Me creo atractivo o atractiva." },
+  { id:"parecerse-admirado",  areaKey:"autoestima",  label:"Me parezco a la persona que admiro." },
+  { id:"disfrutar",           areaKey:"vida",        label:"Merezco disfrutar y pasarla bien, no solo cumplir responsabilidades." }
+];
+SELF_CONCEPTS.forEach((c,i)=>{ c.num = i+1; });
+
+function scGroupedConcepts(){
+  const order = ["salud","finanzas","desarrollo","proposito","relaciones","organizacion","autoestima","vida"];
+  return order.map(key=>({
+    area: AREAS.find(a=>a.key===key),
+    items: SELF_CONCEPTS.filter(c=>c.areaKey===key)
+  })).filter(g=>g.items.length>0);
+}
+
+function scDefaultRatings(){
+  const r = {};
+  SELF_CONCEPTS.forEach(c=>{ r[c.id]=0; });
+  return r;
+}
+
+function scAnsweredCount(){
+  return SELF_CONCEPTS.filter(c=>state.scRatings[c.id]>0).length;
+}
+
+function scAverage(){
+  const vals = SELF_CONCEPTS.map(c=>state.scRatings[c.id]).filter(v=>v>0);
+  if(vals.length===0) return 0;
+  return vals.reduce((s,v)=>s+v,0)/vals.length;
+}
+
+function scClarityLabel(avg){
+  if(avg===0) return "Aún sin explorar";
+  if(avg < 4) return "Un espejo en construcción";
+  if(avg < 6) return "Tomando forma";
+  if(avg < 8) return "Un espejo bastante claro";
+  return "Un espejo muy claro";
+}
+
+function scTileStyle(areaHex, value){
+  // value 0-10 -> lightness/opacity mapping so low scores look pale and high scores look saturated
+  const v = Math.max(0, Math.min(10, value));
+  const alpha = 0.14 + (v/10)*0.78;
+  const rgb = hexToRgb(areaHex);
+  const bg = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha.toFixed(2)})`;
+  const ink = v>=5.5 ? "#fff" : "#241A33";
+  return `background:${bg};--tile-ink:${ink};`;
+}
+
+let state = {
+  step:"intro", areaIndex:0,
+  ratings:Array(8).fill(5),
+  touched:Array(8).fill(false),
+  notes:Array(8).fill(""),
+  answers:Array(8).fill(null).map(()=>[0,0,0,0]),
+  sliderTouched:Array(8).fill(false),
+  expanded:{},
+  checked:{},
+  modalArea:null,
+  reachedResults:false,
+  savedBanner:null, // {lastSaved} if a previous session was found
+  scRatings: scDefaultRatings(),
+  scReflection: "",
+  scPrevStep: "intro",
+  miedosPattern: null,
+  miedosNoPuedo: "",
+  miedosTengoQue: "",
+  miedosIdealSelf: "",
+  miedosAutoestimaSlider: 5
+};
+
+function computeSuggested(i){
+  const ans = state.answers[i];
+  const answered = ans.filter(v=>v>0);
+  if(answered.length===0) return null;
+  const avg = answered.reduce((s,v)=>s+v,0)/answered.length;
+  let sugg = Math.round(avg);
+  if(sugg<1) sugg=1;
+  if(sugg>10) sugg=10;
+  return {value:sugg, count:answered.length};
+}
+
+function polar(cx,cy,r,angleDeg){
+  const rad = (Math.PI/180)*angleDeg;
+  return { x: cx + r*Math.sin(rad), y: cy - r*Math.cos(rad) };
+}
+
+function iconInner(svgStr){
+  return svgStr.replace(/<svg[^>]*>/,'').replace('</svg>','');
+}
+
+function tangentRotation(theta){
+  let r = theta;
+  if(r>90 && r<270) r+=180;
+  r = r%360;
+  if(r>180) r-=360;
+  if(r<-180) r+=360;
+  return r;
+}
+
+function wrapLabel(text, maxChars){
+  const words = text.split(" ");
+  const lines = [];
+  let cur = "";
+  words.forEach(w=>{
+    const test = cur ? cur+" "+w : w;
+    if(test.length > maxChars && cur){ lines.push(cur); cur = w; }
+    else { cur = test; }
+  });
+  if(cur) lines.push(cur);
+  return lines;
+}
+
+let wheelUid = 0;
+
+function lightenColor(hex, amt){
+  const num = parseInt(hex.slice(1),16);
+  let r=(num>>16)+amt, g=((num>>8)&0xff)+amt, b=(num&0xff)+amt;
+  r=Math.min(255,Math.max(0,r)); g=Math.min(255,Math.max(0,g)); b=Math.min(255,Math.max(0,b));
+  return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+}
+
+function buildWheelSVG(ratings, opts){
+  opts = opts || {};
+  const size = opts.size || 500;
+  const uid = "w"+(wheelUid++);
+  const cx = size/2, cy = size/2;
+  const maxR = size*0.28;
+  const n = 8;
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" font-family="Georgia, serif">`;
+
+  svg += `<defs>
+    <filter id="${uid}-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1E2A22" flood-opacity="0.16"/>
+    </filter>
+    <filter id="${uid}-ambient" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#1E2A22" flood-opacity="0.10"/>
+    </filter>
+    <radialGradient id="${uid}-bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1ECE2"/>
+    </radialGradient>
+    ${AREAS.map((a,i)=>`<linearGradient id="${uid}-grad${i}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${lightenColor(a.colorHex,34)}"/>
+      <stop offset="100%" stop-color="${a.colorHex}"/>
+    </linearGradient>`).join("")}
+  </defs>`;
+
+  // ambient shadow beneath the whole wheel
+  svg += `<circle cx="${cx}" cy="${cy}" r="${maxR+34}" fill="#1E2A22" opacity="0.001" filter="url(#${uid}-ambient)"/>`;
+  // soft backdrop disc
+  svg += `<circle cx="${cx}" cy="${cy}" r="${maxR+6}" fill="url(#${uid}-bg)"/>`;
+
+  // grid rings (1-10), every 5th ring slightly stronger
+  for(let ring=1; ring<=10; ring++){
+    const r = maxR*ring/10;
+    let pts = "";
+    for(let i=0;i<n;i++){
+      const p = polar(cx,cy,r,i*45);
+      pts += `${p.x},${p.y} `;
+    }
+    const strong = (ring%5===0);
+    svg += `<polygon points="${pts}" fill="none" stroke="${strong?'#D9D1BE':'#EAE4D8'}" stroke-width="${strong?1.2:1}"/>`;
+  }
+  // axes + number ticks
+  for(let i=0;i<n;i++){
+    const p = polar(cx,cy,maxR,i*45);
+    svg += `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="#DDD6C7" stroke-width="1"/>`;
+    if(!opts.hideTicks){
+      for(let ring=2; ring<=10; ring+=2){
+        const r = maxR*ring/10;
+        const base = polar(cx,cy,r,i*45);
+        const perp = polar(cx,cy, 8, i*45+90);
+        const tx = base.x + (perp.x-cx), ty = base.y + (perp.y-cy);
+        svg += `<text x="${tx}" y="${ty}" font-size="7" fill="#B3AB9C" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif">${ring}</text>`;
+      }
+    }
+  }
+
+  // outer color rim wedges, with visible gaps and a soft gradient per segment
+  const rim0 = maxR+13, rim1 = maxR+39;
+  svg += `<g filter="url(#${uid}-shadow)">`;
+  for(let i=0;i<n;i++){
+    const a0 = i*45-20.2, a1 = i*45+20.2;
+    const p0 = polar(cx,cy,rim0,a0), p1 = polar(cx,cy,rim0,a1);
+    const p2 = polar(cx,cy,rim1,a1), p3 = polar(cx,cy,rim1,a0);
+    svg += `<path d="M${p0.x} ${p0.y} A${rim0} ${rim0} 0 0 1 ${p1.x} ${p1.y} L${p2.x} ${p2.y} A${rim1} ${rim1} 0 0 0 ${p3.x} ${p3.y} Z" fill="url(#${uid}-grad${i})"/>`;
+  }
+  svg += `</g>`;
+  // thin ring separating rim from grid
+  svg += `<circle cx="${cx}" cy="${cy}" r="${maxR}" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+
+  // data polygon
+  if(!opts.hideData){
+    let dataPts = "";
+    const vertices = [];
+    for(let i=0;i<n;i++){
+      const val = ratings[i];
+      const r = maxR*val/10;
+      const p = polar(cx,cy,r,i*45);
+      dataPts += `${p.x},${p.y} `;
+      vertices.push(p);
+    }
+    svg += `<polygon points="${dataPts}" fill="#1E2A22" fill-opacity="0.12" stroke="#1E2A22" stroke-width="2.5" stroke-linejoin="round" filter="url(#${uid}-shadow)"/>`;
+    vertices.forEach((p,i)=>{
+      svg += `<circle cx="${p.x}" cy="${p.y}" r="6.5" fill="${AREAS[i].colorHex}" stroke="#fff" stroke-width="2.5"/>`;
+    });
+    const avg = (ratings.reduce((s,v)=>s+v,0)/ratings.length).toFixed(1);
+    svg += `<g filter="url(#${uid}-shadow)">
+      <circle cx="${cx}" cy="${cy}" r="24" fill="#fff" stroke="#1E2A22" stroke-width="1.5"/>
+      <text x="${cx}" y="${cy-1}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#1E2A22" font-family="Georgia, serif">${avg}</text>
+      <text x="${cx}" y="${cy+13}" text-anchor="middle" dominant-baseline="central" font-size="6.5" fill="#8A8375" font-family="Arial, sans-serif" letter-spacing="0.5">PROMEDIO</text>
+    </g>`;
+  } else {
+    svg += `<circle cx="${cx}" cy="${cy}" r="3" fill="#fff" stroke="#1E2A22" stroke-width="1.5"/>`;
+  }
+
+  // icon badges + number chips beyond the rim
+  for(let i=0;i<n;i++){
+    const a = AREAS[i];
+    const theta = i*45;
+    const iconPt = polar(cx,cy,rim1+24,theta);
+    svg += `<g transform="translate(${iconPt.x},${iconPt.y})" filter="url(#${uid}-shadow)">
+      <circle r="19" fill="${a.colorHex}"/>
+      <circle r="19" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <g transform="translate(-11,-11) scale(0.92)" stroke="#fff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconInner(a.icon)}</g>
+    </g>
+    <g transform="translate(${iconPt.x+13},${iconPt.y-13})">
+      <circle r="10" fill="#fff" stroke="${a.colorHex}" stroke-width="1.5"/>
+      <text text-anchor="middle" dominant-baseline="central" y="0.5" font-size="10.5" font-weight="700" fill="${a.colorHex}" font-family="Arial, sans-serif">${i+1}</text>
+    </g>`;
+  }
+
+  svg += `</svg>`;
+  return svg;
+}
+
+function render(){
+  const app = document.getElementById("app");
+  const modal = (state.modalArea!==null && state.modalArea!==undefined) ? modalHTML(state.modalArea) : "";
+  app.innerHTML = `<div class="step-anim">${renderStep()}</div>${modal}`;
+  attachHandlers();
+  saveState();
+}
+
+function railHTML(){
+  let segs = "";
+  AREAS.forEach((a,i)=>{
+    const done = state.touched[i];
+    const isCurrent = state.step==="area" && state.areaIndex===i;
+    segs += `<div class="seg ${done?'filled':''} ${isCurrent?'current':''} clickable" style="--seg-color:${a.colorHex}" data-jump="${i}" title="${a.name}"></div>`;
+  });
+  return `<div class="rail">${segs}</div>`;
+}
+
+function renderStep(){
+  if(state.step==="intro") return introHTML();
+  if(state.step==="area") return areaHTML(state.areaIndex);
+  if(state.step==="results") return resultsHTML();
+  if(state.step==="connected") return connectedHTML();
+  if(state.step==="plan") return planHTML();
+  if(state.step==="sc-intro") return scIntroHTML();
+  if(state.step==="sc-quiz") return scQuizHTML();
+  if(state.step==="sc-results") return scResultsHTML();
+  if(state.step==="miedos-teoria") return miedosTeoriaHTML();
+  if(state.step==="miedos-practica") return miedosPracticaHTML();
+  if(state.step==="resumen-final") return resumenFinalHTML();
+  return "";
+}
+
+function formatSavedDate(iso){
+  try{
+    const d = new Date(iso);
+    return d.toLocaleDateString("es-ES",{day:"numeric",month:"long"});
+  }catch(e){ return ""; }
+}
+
+function legendHTML(opts){
+  opts = opts || {};
+  return AREAS.map((a,i)=>`
+    <div class="legend-item ${opts.clickable?'clickable':''}" ${opts.clickable?`data-jump="${i}"`:""} style="--area-color:${a.colorHex}">
+      <span class="legend-num">${i+1}</span>
+      <span class="legend-name">${a.name}</span>
+      ${opts.showScores?`<span class="legend-score">${state.ratings[i]}</span>`:""}
+    </div>`).join("");
+}
+
+function introHTML(){
+  const legend = legendHTML();
+  const emptyWheel = buildWheelSVG(Array(8).fill(0), {size:460, hideData:true});
+  const banner = state.savedBanner ? `
+    <div class="continue-banner">
+      <div class="cb-text">Tienes una auditoría en progreso, guardada el <b>${formatSavedDate(state.savedBanner.lastSaved)}</b>.</div>
+      <div class="cb-actions">
+        <button id="btn-continue">Continuar</button>
+        <button class="ghost" id="btn-discard">Empezar de nuevo</button>
+      </div>
+    </div>` : "";
+  return `
+    <div class="masthead">
+      <div class="eyebrow">Auditoría de vida · 30 días</div>
+      <h1 class="title">La Rueda de la Vida</h1>
+      <div class="subtitle">Ocho áreas. Una calificación honesta para cada una. Un solo punto de partida para los próximos 30 días.</div>
+    </div>
+    <div class="card">
+      ${banner}
+      <div class="wheel-wrap">${emptyWheel}</div>
+      <p class="lede">No busques ocho dieces. Este ejercicio existe para ayudarte a encontrar el punto desde el cual puedes generar el mayor cambio con el menor esfuerzo. Recorre cada área, responde con honestidad y asígnate una calificación del 1 al 10. Al terminar, seguirás con dos partes más cortas — tu autoconcepto y tus miedos — y al final podrás descargar todo tu resultado en un solo PDF.</p>
+      <div class="legend-grid">${legend}</div>
+      <div class="nav-row" style="justify-content:center;">
+        <button id="btn-start">${state.savedBanner?"Comenzar una auditoría nueva":"Comenzar la auditoría"}</button>
+      </div>
+    </div>`;
+}
+
+function areaHTML(i){
+  const a = AREAS[i];
+  const val = state.ratings[i];
+  const note = state.notes[i] || "";
+  const ans = state.answers[i];
+  const qs = a.questions.map((q,qi)=>{
+    const pills = Array.from({length:10}, (_,idx)=>idx+1).map(v=>`<button type="button" class="q-pill ${ans[qi]===v?'selected':''}" data-qanswer="${qi}:${v}">${v}</button>`).join("");
+    return `<li>
+      <div class="q-text">${q}</div>
+      <div class="q-scale">${pills}</div>
+      <div class="q-scale-caption"><span>Nada</span><span>Totalmente</span></div>
+    </li>`;
+  }).join("");
+  const sugg = computeSuggested(i);
+  const suggestedBox = sugg ? `
+    <div class="suggested-box">
+      <span class="sugg-value">${sugg.value}</span>
+      <span>Calificación sugerida: el promedio de tus respuestas${sugg.count<4?` (basada en ${sugg.count} de 4 preguntas)`:""}.</span>
+    </div>` : `
+    <div class="suggested-box">
+      <span class="sugg-value">—</span>
+      <span>Responde las preguntas de arriba (del 1 al 10) para ver una calificación sugerida.</span>
+    </div>`;
+  const pct = (val/10*100)+"%";
+  return `
+    <div class="masthead" style="margin-bottom:6px;">
+      <div class="progress-badge" style="--area-color:${a.colorHex}"><span class="badge-dot"></span>Área ${i+1} de 8</div>
+    </div>
+    ${railHTML()}
+    <div class="card" style="--area-color:${a.colorHex}">
+      <div class="area-head">
+        <div class="area-icon">${a.icon}</div>
+        <div>
+          <div class="area-eyebrow">Área ${i+1}</div>
+          <h2 class="area-title">${a.name}</h2>
+        </div>
+      </div>
+      <p class="lede">${a.lede}</p>
+      <ul class="questions">${qs}</ul>
+      ${suggestedBox}
+      <div class="rating-box">
+        <label>Esa es solo una guía. Más allá de la sugerencia, ¿qué calificación te pones tú mismo en esta área, del 1 al 10?</label>
+        <div class="rating-row">
+          <input type="range" min="1" max="10" step="1" value="${val}" id="slider" style="--pct:${pct}">
+          <div class="rating-value" id="rating-value">${val}</div>
+        </div>
+        <div class="notes-box">
+          <label>Notas (opcional): ¿por qué te diste esa calificación?</label>
+          <textarea id="notes" placeholder="Escribe lo que quieras recordar sobre esta área...">${note}</textarea>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="ghost" id="btn-back" ${i===0?"disabled":""}>Atrás</button>
+        <button id="btn-next">${i===AREAS.length-1?"Ver mi rueda":"Siguiente área"}</button>
+      </div>
+    </div>`;
+}
+
+function resultsHTML(){
+  const wheel = buildWheelSVG(state.ratings);
+  const avg = (state.ratings.reduce((s,v)=>s+v,0)/state.ratings.length).toFixed(1);
+  const legend = legendHTML({showScores:true, clickable:true});
+  return `
+    <div class="masthead">
+      <div class="eyebrow">Tu resultado</div>
+      <h1 class="title">Así luce tu rueda hoy</h1>
+      <div class="subtitle">No te enfoques solo en la más alta o la más baja. Observa el equilibrio general.</div>
+    </div>
+    <div class="card">
+      <div class="wheel-wrap" id="wheel-holder">${wheel}</div>
+      <div class="legend-grid">${legend}</div>
+      <div class="avg-line">Promedio general: <b>${avg} / 10</b></div>
+      <div class="nav-row" style="justify-content:center;">
+        <button id="btn-to-connected">Continuar</button>
+      </div>
+    </div>`;
+}
+
+function connectedHTML(){
+  const sorted = AREAS.map((a,i)=>({a,i,v:state.ratings[i]})).sort((x,y)=>y.v-x.v);
+  const flowRows = sorted.map((s,idx)=>`
+    <div class="cf-row">
+      <span class="dot" style="background:${s.a.colorHex}"></span>
+      <span style="flex:1;">${s.a.name}</span>
+      <span style="font-family:Georgia,serif;font-weight:700;color:${s.a.colorHex}">${s.v}</span>
+    </div>`).join("");
+  return `
+    <div class="masthead">
+      <div class="eyebrow">Antes de continuar</div>
+      <h1 class="title">Todas las áreas están conectadas</h1>
+      <div class="subtitle">Aunque las evaluaste por separado, en la vida real ninguna funciona de forma aislada.</div>
+    </div>
+    <div class="card">
+      <p class="lede">Cuando una sola área empieza a fallar, suele arrastrar a las demás: dejas de entrenar, baja tu energía, rinde menos en el trabajo y el estrés aumenta en cadena. Pero también sucede al revés — cuando fortaleces un área, las demás empiezan a mejorar contigo. Por eso esta auditoría no busca que persigas ocho dieces: busca el punto desde el cual puedes transformar todo el sistema.</p>
+      <div class="connected-flow">${flowRows}</div>
+      <div class="nav-row">
+        <button class="ghost" id="btn-back-to-results">Volver a mi rueda</button>
+        <button id="btn-to-plan">Ver mi plan de acción</button>
+      </div>
+    </div>`;
+}
+
+function planHTML(){
+  const ranked = AREAS.map((a,i)=>({a,i,v:state.ratings[i]})).sort((x,y)=>x.v-y.v);
+  const cards = ranked.map((r,rank)=>{
+    const a = r.a;
+    if(!state.checked[a.key]) state.checked[a.key] = a.actions.map(()=>false);
+    const checks = state.checked[a.key];
+    const doneCount = checks.filter(Boolean).length;
+    return `
+      <div class="accordion-card" style="--area-color:${a.colorHex}">
+        <div class="accordion-header" data-open-modal="${r.i}">
+          <span class="rank-badge">${rank+1}</span>
+          <span class="acc-icon">${a.icon}</span>
+          <span class="acc-name">${a.name}</span>
+          <span class="acc-score">${r.v}/10</span>
+          <span class="acc-count">${doneCount}/${checks.length}</span>
+          <span class="acc-chevron">
+            <svg viewBox="0 0 24 24"><polyline points="9,6 15,12 9,18"/></svg>
+          </span>
+        </div>
+      </div>`;
+  }).join("");
+  return `
+    <div class="masthead">
+      <div class="eyebrow">Tu plan de acción</div>
+      <h1 class="title">Áreas para trabajar, en orden de prioridad</h1>
+      <div class="subtitle">Empiezan por las calificaciones más bajas. Toca cada área para ver 10 acciones concretas que puedes aplicar.</div>
+    </div>
+    <div class="card">
+      <div class="instruction-callout">
+        <strong>Marca las acciones que estás dispuesto a tomar a partir de hoy para mejorar en cada área.</strong> Cuando termines, podrás descargar tus resultados.
+      </div>
+      <div class="accordion-list">${cards}</div>
+      <div class="commit-date">
+        Elige las acciones que más se adapten a tu realidad actual: las que puedas aplicar a partir de hoy. No es una lista para completar entera, es un punto de partida.
+      </div>
+      <div class="book-note">
+        📖 Si necesitas profundizar en el aprendizaje de cada una de estas áreas, recuerda los demás materiales de <b>"El Precio del Crecimiento"</b>, donde profundizamos y damos herramientas específicas para cada área, como Finanzas, Salud Física y Autoestima e Imagen Personal.
+      </div>
+      <div class="instruction-callout">
+        <strong>Aún no terminamos.</strong> Antes de descargar tu resultado completo, sigamos con dos partes cortas: tu autoconcepto y tus miedos.
+      </div>
+      <div class="nav-row">
+        <button class="ghost" id="btn-back-to-results2">Volver a mi rueda</button>
+        <button id="btn-to-sc">Continuar: El Espejo Interior</button>
+      </div>
+    </div>`;
+}
+
+function scBackButton(){
+  return `<button class="sc-back" id="btn-sc-back"><svg viewBox="0 0 24 24"><polyline points="15,6 9,12 15,18"/></svg>Volver</button>`;
+}
+
+function scIntroHTML(){
+  const answered = scAnsweredCount();
+  const resumeNote = answered>0 ? `<div class="sc-progress-note">Ya respondiste ${answered} de ${SELF_CONCEPTS.length} conceptos. Puedes continuar donde te quedaste.</div>` : "";
+  return `
+    <div class="sc-app">
+      ${scBackButton()}
+      <div class="masthead">
+        <div class="sc-eyebrow">Autoconcepto</div>
+        <h1 class="sc-title">El Espejo Interior</h1>
+        <div class="sc-subtitle">La vida funciona como un espejo: no refleja quién dices que quieres ser, refleja quién crees que eres. Este ejercicio no mide lo que sabes hacer — mide lo que crees sobre ti mismo.</div>
+      </div>
+      <div class="card">
+        <p class="sc-quote">"Toma en cuenta el autoconcepto: lo que pienses de ti determina todo. Detrás de todos tus hábitos existe una imagen de quién crees que eres o de tu capacidad en cada área. Sin darte cuenta, actúas de forma coherente con esa imagen."</p>
+        <p class="lede">A continuación encontrarás ${SELF_CONCEPTS.length} afirmaciones sobre tu imagen personal, numeradas y agrupadas en las áreas de tu rueda. No son preguntas sobre qué tan bien haces algo: son la imagen que tienes de ti mismo, sin importar si la practicas todos los días. Para cada una, califica del 1 (no lo creo de mí) al 10 (así me veo por completo).</p>
+        ${resumeNote}
+        <div class="nav-row" style="justify-content:center;">
+          <button class="sc-btn" id="btn-sc-start">${answered>0?"Continuar":"Comenzar"}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function scQuizHTML(){
+  const groups = scGroupedConcepts();
+  const groupsHTML = groups.map(g=>{
+    const itemsHTML = g.items.map(c=>{
+      const val = state.scRatings[c.id] || 0;
+      const dots = Array.from({length:10}, (_,idx)=>idx+1).map(v=>
+        `<button type="button" class="sc-dot ${val===v?'selected':''}" style="--area-color:${g.area.colorHex}" data-sc-answer="${c.id}:${v}">${v}</button>`
+      ).join("");
+      return `
+        <div class="sc-item">
+          <div class="sc-item-label"><span class="sc-num-badge" style="--area-color:${g.area.colorHex}">${c.num}</span>${c.label}</div>
+          <div class="sc-dots">${dots}</div>
+          <div class="sc-scale-caption"><span>No lo creo de mí</span><span>Así me veo por completo</span></div>
+        </div>`;
+    }).join("");
+    return `
+      <div class="sc-group">
+        <div class="sc-group-head" style="--area-color:${g.area.colorHex}">
+          <span class="sc-group-dot"></span>
+          <span class="sc-group-name">${g.area.name}</span>
+        </div>
+        ${itemsHTML}
+      </div>`;
+  }).join("");
+
+  const answered = scAnsweredCount();
+  return `
+    <div class="sc-app">
+      ${scBackButton()}
+      <div class="masthead" style="margin-bottom:6px;">
+        <div class="sc-eyebrow">${answered} de ${SELF_CONCEPTS.length} respondidos</div>
+        <h1 class="sc-title" style="font-size:24px;">Califica cada creencia</h1>
+      </div>
+      <div class="card">
+        <p class="sc-quote" style="margin-top:0;">No estás calificando qué tan bien haces esto ni con qué frecuencia lo practicas. Estás calificando qué tan fuerte es esa creencia sobre ti mismo — la imagen que ya tienes de ti, la practiques hoy o no.</p>
+        ${groupsHTML}
+        <div class="nav-row" style="justify-content:center;">
+          <button class="sc-btn" id="btn-sc-results">Ver mi espejo</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function scResultsHTML(){
+  const avg = scAverage();
+  const groups = scGroupedConcepts();
+  const groupsHTML = groups.map(g=>{
+    const tiles = g.items.map(c=>{
+      const val = state.scRatings[c.id] || 0;
+      return `<div class="sc-tile" style="${scTileStyle(g.area.colorHex, val)}">
+        <div class="sc-tile-label"><span class="sc-tile-num">${c.num}</span>${c.label}</div>
+        <div class="sc-tile-value">${val>0?val:"—"}</div>
+      </div>`;
+    }).join("");
+    return `
+      <div class="sc-mirror-group">
+        <div class="sc-group-head" style="--area-color:${g.area.colorHex}">
+          <span class="sc-group-dot"></span>
+          <span class="sc-group-name">${g.area.name}</span>
+        </div>
+        <div class="sc-mirror-grid">${tiles}</div>
+      </div>`;
+  }).join("");
+
+  const ranked = SELF_CONCEPTS
+    .map(c=>({c, v:state.scRatings[c.id]||0}))
+    .filter(x=>x.v>0)
+    .sort((a,b)=>a.v-b.v)
+    .slice(0,3);
+  const focusHTML = ranked.length ? `
+    <div class="sc-mirror-group">
+      <div class="sc-group-head"><span class="sc-group-dot" style="background:var(--sc-accent);"></span><span class="sc-group-name">Creencias para trabajar primero</span></div>
+      <ul class="sc-focus-list">
+        ${ranked.map(r=>`
+          <li>
+            <div class="sc-focus-name">${r.c.label} <span class="val">${r.v}/10</span></div>
+            <div class="sc-focus-prompt">¿Qué evidencia real tienes en contra de esta creencia? ¿Qué pequeña acción esta semana podría empezar a cambiarla?</div>
+          </li>`).join("")}
+      </ul>
+    </div>` : "";
+
+  return `
+    <div class="sc-app">
+      ${scBackButton()}
+      <div class="masthead">
+        <div class="sc-eyebrow">Tu resultado</div>
+        <h1 class="sc-title">Así se ve tu Espejo Interior</h1>
+        <div class="sc-subtitle">No busques que todo brille por igual. Observa qué zonas reflejan más claridad y cuáles todavía están un poco empañadas.</div>
+      </div>
+      <div class="card">
+        <div class="sc-clarity">
+          <div class="sc-clarity-num">${avg>0?avg.toFixed(1):"—"}<span style="font-size:20px;">/10</span></div>
+          <div class="sc-clarity-label">${scClarityLabel(avg)}</div>
+        </div>
+        ${groupsHTML}
+        ${focusHTML}
+        <div class="sc-reflection">
+          <label>Reflexión (opcional): ¿qué patrón notas en las creencias que calificaste más bajo?</label>
+          <textarea id="sc-reflection" placeholder="Escribe lo que quieras recordar...">${state.scReflection||""}</textarea>
+        </div>
+        <div class="nav-row">
+          <button class="sc-btn ghost" id="btn-sc-redo">Volver a calificar</button>
+          <button class="sc-btn" id="btn-sc-continue">Continuar</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function miedosPatternText(p){
+  if(p==="inhibidor") return "Te identificaste con el patrón Inhibidor: sueles pensar más en lo que podría salir mal que en lo que es posible.";
+  if(p==="compulsivo") return "Te identificaste con el patrón Compulsivo: sueles actuar más por lo que otros esperan de ti que por lo que realmente quieres.";
+  if(p==="ambos") return "Te identificaste con ambos patrones a la vez, la combinación más desgastante: sentir que tienes que hacer algo por miedo al rechazo, y al mismo tiempo creer que no puedes por miedo a fallar.";
+  return "No te identificaste fuertemente con ninguno de los dos patrones, una buena señal de que actúas más desde tus propios estándares que desde el miedo.";
+}
+
+function buildConclusionText(){
+  const ranked = AREAS.map((a,i)=>({a,v:state.ratings[i]})).sort((x,y)=>y.v-x.v);
+  const strongest = ranked[0], weakest = ranked[ranked.length-1];
+  const scAvg = scAverage();
+  const scRanked = SELF_CONCEPTS.map(c=>({c,v:state.scRatings[c.id]||0})).filter(x=>x.v>0).sort((a,b)=>a.v-b.v);
+  const lowestBelief = scRanked[0] ? scRanked[0].c.label : null;
+  const idealSelf = (state.miedosIdealSelf||"").trim();
+
+  let text = `Tu rueda de la vida muestra que tu punto más fuerte hoy es ${strongest.a.name} (${strongest.v}/10), y el área que más necesita tu atención es ${weakest.a.name} (${weakest.v}/10). `;
+  if(scAvg>0){
+    text += `Tu autoconcepto está en un punto que podríamos llamar "${scClarityLabel(scAvg).toLowerCase()}"`;
+    if(lowestBelief) text += `, y la creencia que más te limita ahora mismo es tu percepción sobre "${lowestBelief}"`;
+    text += ". ";
+  }
+  text += miedosPatternText(state.miedosPattern) + " ";
+  text += "El antídoto es el mismo en ambos casos: acercar tus decisiones diarias a la persona que quieres ser";
+  text += idealSelf ? `, la persona que describiste como "${idealSelf}". ` : ". ";
+  text += "Cada vez que actúes de acuerdo con esa imagen, tu autoestima y, con ella, tus resultados, van a crecer.";
+  return text;
+}
+
+function miedosTeoriaHTML(){
+  const patterns = [
+    {key:"inhibidor", label:"Inhibidor (\"no puedo\")"},
+    {key:"compulsivo", label:"Compulsivo (\"tengo que\")"},
+    {key:"ambos", label:"Ambos a la vez"},
+    {key:"ninguno", label:"Ninguno de los dos"}
+  ];
+  const patternButtons2 = patterns.map(p=>{
+    const sel = state.miedosPattern===p.key;
+    return `<button type="button" class="sc-dot ${sel?'selected':''}" style="--area-color:var(--sc-accent); width:auto; height:auto; min-width:0; padding:10px 16px; border-radius:20px; font-size:13px;" data-miedos-pattern="${p.key}">${p.label}</button>`;
+  }).join("");
+  return `
+    <div class="sc-app">
+      ${scBackButton()}
+      <div class="masthead">
+        <div class="sc-eyebrow">Miedos y Autoestima</div>
+        <h1 class="sc-title">El origen de tus miedos</h1>
+        <div class="sc-subtitle">Antes de cerrar tu auditoría, vale la pena entender de dónde vienen los miedos que influyen en cómo te calificaste.</div>
+      </div>
+      <div class="card">
+        <p class="sc-quote">"Cuando naces tienes dos cualidades: no le tienes miedo a nada, y eres completamente espontáneo."</p>
+        <p class="lede">Con los años, la mayoría de las personas aprende dos patrones que nos alejan de esas dos cualidades originales:</p>
+
+        <div class="sc-group">
+          <div class="sc-group-head"><span class="sc-group-dot"></span><span class="sc-group-name">Inhibidor — miedo al fracaso</span></div>
+          <p class="sc-item-prompt" style="font-size:13.5px;">Se reconoce en frases como <b>"no puedo"</b> o <b>"no soy capaz"</b>. Es pensar más en tus inseguridades y problemas que en tus oportunidades y soluciones: pensar en términos de fracaso y no de éxito.</p>
+        </div>
+        <div class="sc-group">
+          <div class="sc-group-head"><span class="sc-group-dot"></span><span class="sc-group-name">Compulsivo — miedo al rechazo o a la crítica</span></div>
+          <p class="sc-item-prompt" style="font-size:13.5px;">Se reconoce en la frase <b>"tengo que"</b>. Todos somos sensibles a las opiniones de los demás, pero este patrón te hace vivir persiguiendo la aprobación ajena.</p>
+        </div>
+
+        <p class="sc-quote">La peor combinación es la mezcla de ambos: "tengo que" (obligación por miedo al rechazo) pero "no puedo" (impotencia por miedo al fracaso).</p>
+
+        <div class="sc-group">
+          <div class="sc-group-head"><span class="sc-group-dot"></span><span class="sc-group-name">¿Con cuál te identificas más, ahora mismo?</span></div>
+          <div class="sc-dots" style="gap:8px;">${patternButtons2}</div>
+        </div>
+
+        <div class="nav-row" style="justify-content:center;">
+          <button class="sc-btn" id="btn-miedos-continue1">Continuar</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function miedoLabel(v){
+  if(v<=2) return "El miedo ocupa casi todo el espacio.";
+  if(v<=4) return "El miedo todavía pesa más que tú.";
+  if(v<=6) return "Están en equilibrio, casi empatados.";
+  if(v<=8) return "Tú pesas más que tu miedo.";
+  return "El miedo casi no tiene espacio para actuar.";
+}
+
+function reencuadreNoPuedo(txt){
+  const t = (txt||"").trim();
+  if(!t) return "";
+  return `Estoy aprendiendo a ${t}.`;
+}
+function reencuadreTengoQue(txt){
+  const t = (txt||"").trim();
+  if(!t) return "";
+  return `Elijo ${t} porque quiero, no porque tengo miedo.`;
+}
+
+function miedosPracticaHTML(){
+  const autoestima = state.miedosAutoestimaSlider || 5;
+  const miedo = 11 - autoestima;
+  const pctAuto = (autoestima/10*100);
+  const noPuedoPreview = reencuadreNoPuedo(state.miedosNoPuedo);
+  const tengoQuePreview = reencuadreTengoQue(state.miedosTengoQue);
+  return `
+    <div class="sc-app">
+      ${scBackButton()}
+      <div class="masthead">
+        <div class="sc-eyebrow">Miedos y Autoestima</div>
+        <h1 class="sc-title">El antídoto: tu autoestima</h1>
+        <div class="sc-subtitle">Tus miedos y tu autoestima tienen una relación inversa entre sí.</div>
+      </div>
+      <div class="card">
+        <p class="sc-quote">Entre más te quieres a ti mismo, menos miedo tienes al fracaso y al rechazo.</p>
+
+        <div class="sc-group">
+          <div class="sc-group-head"><span class="sc-group-dot"></span><span class="sc-group-name">Pruébalo tú mismo</span></div>
+          <div class="sc-thermo-box">
+            <div class="sc-thermo-row">
+              <span class="sc-thermo-label">Tu autoestima hoy</span>
+              <span class="sc-thermo-value" id="autoestima-value">${autoestima}/10</span>
+            </div>
+            <input type="range" min="1" max="10" step="1" value="${autoestima}" id="autoestima-slider" class="sc-slider" style="--pct:${pctAuto}%">
+            <div class="sc-thermo-row" style="margin-top:16px;">
+              <span class="sc-thermo-label">Tu miedo estimado</span>
+              <span class="sc-thermo-value muted" id="miedo-value">${miedo}/10</span>
+            </div>
+            <div class="sc-thermo-track"><div class="sc-thermo-fill" id="miedo-fill" style="width:${miedo*10}%"></div></div>
+            <p class="sc-thermo-caption" id="miedo-caption">${miedoLabel(autoestima)}</p>
+          </div>
+        </div>
+
+        <p class="lede">La autoestima aparece cuando la imagen que tienes de ti mismo encaja con el ideal de la persona que quieres ser. Por eso tu autoestima predice, en buena parte, tu éxito o tu fracaso: si tu comportamiento diario encaja con esa persona ideal, tu autoestima sube; si no encaja, baja. <b>Cuanto más claro tengas qué tipo de persona quieres ser, más fácil te será acercar tus acciones a ese ideal.</b></p>
+
+        <div class="sc-group">
+          <div class="sc-group-head"><span class="sc-group-dot"></span><span class="sc-group-name">Ahora te toca a ti</span></div>
+
+          <div class="sc-item">
+            <div class="sc-item-label">Completa la frase</div>
+            <div class="sc-item-prompt">"No puedo ______ porque tengo miedo a fallar."</div>
+            <textarea id="miedos-no-puedo" class="sc-textarea-input" placeholder="Escribe lo primero que se te ocurra...">${state.miedosNoPuedo||""}</textarea>
+            <div class="sc-reframe ${noPuedoPreview?'show':''}" id="reframe-no-puedo">
+              <span class="sc-reframe-tag">Reencuadre</span>
+              <span id="reframe-no-puedo-text">${noPuedoPreview}</span>
+            </div>
+          </div>
+
+          <div class="sc-item">
+            <div class="sc-item-label">Completa la frase</div>
+            <div class="sc-item-prompt">"Tengo que ______ porque temo el rechazo o la crítica."</div>
+            <textarea id="miedos-tengo-que" class="sc-textarea-input" placeholder="Escribe lo primero que se te ocurra...">${state.miedosTengoQue||""}</textarea>
+            <div class="sc-reframe ${tengoQuePreview?'show':''}" id="reframe-tengo-que">
+              <span class="sc-reframe-tag">Reencuadre</span>
+              <span id="reframe-tengo-que-text">${tengoQuePreview}</span>
+            </div>
+          </div>
+
+          <div class="sc-item">
+            <div class="sc-item-label">¿Qué tipo de persona quieres ser?</div>
+            <div class="sc-item-prompt">Entre más clara tengas esta respuesta, más fácil será que tus decisiones diarias encajen con ella.</div>
+            <textarea id="miedos-ideal-self" class="sc-textarea-input" style="min-height:90px;" placeholder="Descríbela con tus propias palabras...">${state.miedosIdealSelf||""}</textarea>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="sc-btn ghost" id="btn-miedos-back-teoria">Atrás</button>
+          <button class="sc-btn" id="btn-miedos-continue2">Ver mi resumen final</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function resumenFinalHTML(){
+  const wheel = buildWheelSVG(state.ratings, {size:420});
+  const avg = (state.ratings.reduce((s,v)=>s+v,0)/state.ratings.length).toFixed(1);
+  const scAvg = scAverage();
+  const scRanked = SELF_CONCEPTS.map(c=>({c,v:state.scRatings[c.id]||0})).filter(x=>x.v>0).sort((a,b)=>a.v-b.v).slice(0,3);
+  const scRows = scRanked.map(r=>`<li>${r.c.label} <span style="color:var(--sc-accent);font-weight:700;">${r.v}/10</span></li>`).join("");
+  const conclusion = buildConclusionText();
+  return `
+    <div class="sc-app">
+      ${scBackButton()}
+      <div class="masthead">
+        <div class="sc-eyebrow">Tu resumen completo</div>
+        <h1 class="sc-title">Todo tu recorrido, en un solo lugar</h1>
+        <div class="sc-subtitle">La rueda, tu autoconcepto y tus miedos, juntos por primera vez.</div>
+      </div>
+      <div class="card">
+        <div class="wheel-wrap" style="max-width:280px;margin:0 auto;">${wheel}</div>
+        <div class="avg-line" style="text-align:center;">Promedio de tu rueda: <b>${avg} / 10</b></div>
+
+        <div class="sc-mirror-group">
+          <div class="sc-group-head"><span class="sc-group-dot"></span><span class="sc-group-name">Tu Espejo Interior</span></div>
+          <div class="sc-clarity" style="margin:6px 0 10px;">
+            <div class="sc-clarity-num" style="font-size:30px;">${scAvg>0?scAvg.toFixed(1):"—"}<span style="font-size:15px;">/10</span></div>
+            <div class="sc-clarity-label">${scClarityLabel(scAvg)}</div>
+          </div>
+          ${scRows?`<ul class="sc-focus-list" style="list-style:disc;padding-left:20px;">${scRows}</ul>`:""}
+        </div>
+
+        <div class="sc-mirror-group">
+          <div class="sc-group-head"><span class="sc-group-dot"></span><span class="sc-group-name">Tus miedos</span></div>
+          <p class="sc-item-prompt" style="font-size:13.5px;">${miedosPatternText(state.miedosPattern)}</p>
+        </div>
+
+        <div class="sc-group">
+          <div class="sc-group-head"><span class="sc-group-dot"></span><span class="sc-group-name">Tu conclusión</span></div>
+          <p class="lede">${conclusion}</p>
+        </div>
+
+        <div class="export-row">
+          <button id="btn-download-pdf-final">Descargar todo en PDF</button>
+          <button class="ghost" id="btn-download-png-final">Solo la imagen de mi rueda (PNG)</button>
+        </div>
+        <p style="text-align:center;font-size:11.5px;color:var(--sc-ink-soft);margin-top:8px;">Se abrirá una pestaña nueva con tu reporte y el diálogo de impresión — elige "Guardar como PDF" como destino.</p>
+
+        <div class="nav-row">
+          <button class="ghost" id="btn-miedos-back-practica">Atrás</button>
+          <button id="btn-restart">Empezar de nuevo</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function modalHTML(i){
+  const a = AREAS[i];
+  if(!state.checked[a.key]) state.checked[a.key] = a.actions.map(()=>false);
+  const checks = state.checked[a.key];
+  const doneCount = checks.filter(Boolean).length;
+  const items = a.actions.map((x,idx)=>`
+    <li class="${checks[idx]?'done':''}" data-check="${i}:${idx}">
+      <span class="check-box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+      <span class="txt">${x}</span>
+    </li>`).join("");
+  return `
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal-box" id="modal-box" style="--area-color:${a.colorHex}">
+        <button class="modal-close" id="modal-close" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+        </button>
+        <div class="modal-header">
+          <div class="area-icon">${a.icon}</div>
+          <div>
+            <div class="area-eyebrow">Calificación: ${state.ratings[i]}/10</div>
+            <h2 class="area-title">${a.name}</h2>
+          </div>
+        </div>
+        <p class="lede" style="margin:14px 0 0;font-size:14px;">10 acciones específicas que puedes realizar para mejorar esta área. Marca las que decides aplicar:</p>
+        <div class="check-progress">${doneCount} de ${checks.length} acciones marcadas</div>
+        <ul class="check-list">${items}</ul>
+        <div class="commit-date" style="margin-top:4px;">
+          Elige las que más se adapten a tu realidad actual: las que puedas aplicar a partir de hoy.
+        </div>
+      </div>
+    </div>`;
+}
+
+function attachHandlers(){
+  const app = document.getElementById("app");
+
+  app.querySelectorAll("[data-jump]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      state.step="area";
+      state.areaIndex=parseInt(el.getAttribute("data-jump"));
+      render();
+    });
+  });
+
+  const startBtn = document.getElementById("btn-start");
+  if(startBtn) startBtn.addEventListener("click", ()=>{
+    state = { step:"area", areaIndex:0, ratings:Array(8).fill(5), touched:Array(8).fill(false), notes:Array(8).fill(""), answers:Array(8).fill(null).map(()=>[0,0,0,0]), sliderTouched:Array(8).fill(false), expanded:{}, checked:{}, modalArea:null, reachedResults:false, savedBanner:null, scRatings: scDefaultRatings(), scReflection: "", scPrevStep: "intro", miedosPattern: null, miedosNoPuedo: "", miedosTengoQue: "", miedosIdealSelf: "", miedosAutoestimaSlider: 5 };
+    clearSavedProgress();
+    render();
+  });
+
+  const continueBtn = document.getElementById("btn-continue");
+  if(continueBtn) continueBtn.addEventListener("click", async ()=>{
+    const saved = await loadSavedProgress();
+    if(saved){
+      state.ratings = saved.ratings || state.ratings;
+      state.touched = saved.touched || state.touched;
+      state.notes = saved.notes || state.notes;
+      state.answers = saved.answers || state.answers;
+      state.sliderTouched = saved.sliderTouched || state.sliderTouched;
+      state.checked = saved.checked || {};
+      state.expanded = saved.expanded || {};
+      state.reachedResults = !!saved.reachedResults;
+      state.areaIndex = saved.areaIndex || 0;
+      state.scRatings = saved.scRatings || scDefaultRatings();
+      state.scReflection = saved.scReflection || "";
+      state.miedosPattern = saved.miedosPattern || null;
+      state.miedosNoPuedo = saved.miedosNoPuedo || "";
+      state.miedosTengoQue = saved.miedosTengoQue || "";
+      state.miedosIdealSelf = saved.miedosIdealSelf || "";
+      state.miedosAutoestimaSlider = saved.miedosAutoestimaSlider || 5;
+      state.step = (saved.step && saved.step!=="intro") ? saved.step : "area";
+    }
+    state.savedBanner = null;
+    render();
+    window.scrollTo(0,0);
+  });
+
+  const discardBtn = document.getElementById("btn-discard");
+  if(discardBtn) discardBtn.addEventListener("click", ()=>{
+    state = { step:"intro", areaIndex:0, ratings:Array(8).fill(5), touched:Array(8).fill(false), notes:Array(8).fill(""), answers:Array(8).fill(null).map(()=>[0,0,0,0]), sliderTouched:Array(8).fill(false), expanded:{}, checked:{}, modalArea:null, reachedResults:false, savedBanner:null, scRatings: scDefaultRatings(), scReflection: "", scPrevStep: "intro", miedosPattern: null, miedosNoPuedo: "", miedosTengoQue: "", miedosIdealSelf: "", miedosAutoestimaSlider: 5 };
+    clearSavedProgress();
+    render();
+  });
+
+  const slider = document.getElementById("slider");
+  if(slider){
+    slider.addEventListener("input", (e)=>{
+      const v = parseInt(e.target.value);
+      state.ratings[state.areaIndex]=v;
+      state.touched[state.areaIndex]=true;
+      state.sliderTouched[state.areaIndex]=true;
+      document.getElementById("rating-value").textContent=v;
+      slider.style.setProperty("--pct",(v/10*100)+"%");
+    });
+    slider.addEventListener("change", ()=>{ saveState(); });
+  }
+
+  const notes = document.getElementById("notes");
+  if(notes){
+    notes.addEventListener("input", (e)=>{ state.notes[state.areaIndex]=e.target.value; });
+    notes.addEventListener("blur", ()=>{ saveState(); });
+  }
+
+  app.querySelectorAll("[data-qanswer]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const [qi,val] = el.getAttribute("data-qanswer").split(":").map(Number);
+      const i = state.areaIndex;
+      state.answers[i][qi] = (state.answers[i][qi]===val) ? 0 : val;
+      state.touched[i]=true;
+      if(!state.sliderTouched[i]){
+        const sugg = computeSuggested(i);
+        if(sugg) state.ratings[i] = sugg.value;
+      }
+      render();
+      saveState();
+    });
+  });
+
+  const backBtn = document.getElementById("btn-back");
+  if(backBtn) backBtn.addEventListener("click", ()=>{
+    if(state.areaIndex>0){ state.areaIndex--; render(); }
+  });
+
+  const nextBtn = document.getElementById("btn-next");
+  if(nextBtn) nextBtn.addEventListener("click", ()=>{
+    state.touched[state.areaIndex]=true;
+    if(state.areaIndex<AREAS.length-1){ state.areaIndex++; render(); }
+    else { state.step="results"; state.reachedResults=true; render(); window.scrollTo(0,0); }
+  });
+
+  const toConnected = document.getElementById("btn-to-connected");
+  if(toConnected) toConnected.addEventListener("click", ()=>{ state.step="connected"; render(); window.scrollTo(0,0); });
+
+  const backToResults = document.getElementById("btn-back-to-results");
+  if(backToResults) backToResults.addEventListener("click", ()=>{ state.step="results"; render(); window.scrollTo(0,0); });
+
+  const backToResults2 = document.getElementById("btn-back-to-results2");
+  if(backToResults2) backToResults2.addEventListener("click", ()=>{ state.step="results"; render(); window.scrollTo(0,0); });
+
+  const toPlan = document.getElementById("btn-to-plan");
+  if(toPlan) toPlan.addEventListener("click", ()=>{ state.step="plan"; render(); window.scrollTo(0,0); });
+
+  app.querySelectorAll("[data-open-modal]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      state.modalArea = parseInt(el.getAttribute("data-open-modal"));
+      render();
+    });
+  });
+
+  const modalOverlay = document.getElementById("modal-overlay");
+  if(modalOverlay){
+    modalOverlay.addEventListener("click", (ev)=>{
+      if(ev.target===modalOverlay){ state.modalArea=null; render(); }
+    });
+  }
+  const modalClose = document.getElementById("modal-close");
+  if(modalClose) modalClose.addEventListener("click", ()=>{ state.modalArea=null; render(); });
+
+  app.querySelectorAll("[data-check]").forEach(el=>{
+    el.addEventListener("click", (ev)=>{
+      ev.stopPropagation();
+      const [areaIdx, actionIdx] = el.getAttribute("data-check").split(":").map(Number);
+      const key = AREAS[areaIdx].key;
+      state.checked[key][actionIdx] = !state.checked[key][actionIdx];
+      render();
+    });
+  });
+
+  const dlPng = document.getElementById("btn-download-png");
+  if(dlPng) dlPng.addEventListener("click", downloadWheelPNG);
+  const dlPngFinal = document.getElementById("btn-download-png-final");
+  if(dlPngFinal) dlPngFinal.addEventListener("click", downloadWheelPNG);
+
+  const dlPdfFinal = document.getElementById("btn-download-pdf-final");
+  if(dlPdfFinal) dlPdfFinal.addEventListener("click", ()=>printFullReport(dlPdfFinal));
+
+  // ---- Autoconcepto ("El Espejo Interior") ----
+  const scToSc = document.getElementById("btn-to-sc");
+  if(scToSc) scToSc.addEventListener("click", ()=>{
+    state.step = "sc-intro";
+    render(); window.scrollTo(0,0); saveState();
+  });
+  const scBack = document.getElementById("btn-sc-back");
+  if(scBack) scBack.addEventListener("click", ()=>{
+    const backMap = {
+      "sc-intro":"plan", "sc-quiz":"sc-intro", "sc-results":"sc-quiz",
+      "miedos-teoria":"sc-results", "miedos-practica":"miedos-teoria", "resumen-final":"miedos-practica"
+    };
+    state.step = backMap[state.step] || "intro";
+    render(); window.scrollTo(0,0);
+  });
+  const scStart = document.getElementById("btn-sc-start");
+  if(scStart) scStart.addEventListener("click", ()=>{
+    state.step = "sc-quiz";
+    render(); window.scrollTo(0,0);
+  });
+  app.querySelectorAll("[data-sc-answer]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const [id,val] = el.getAttribute("data-sc-answer").split(":");
+      const v = parseInt(val);
+      state.scRatings[id] = (state.scRatings[id]===v) ? 0 : v;
+      render();
+      saveState();
+    });
+  });
+  const scToResults = document.getElementById("btn-sc-results");
+  if(scToResults) scToResults.addEventListener("click", ()=>{
+    state.step = "sc-results";
+    render(); window.scrollTo(0,0); saveState();
+  });
+  const scRedo = document.getElementById("btn-sc-redo");
+  if(scRedo) scRedo.addEventListener("click", ()=>{
+    state.step = "sc-quiz";
+    render(); window.scrollTo(0,0);
+  });
+  const scReflection = document.getElementById("sc-reflection");
+  if(scReflection){
+    scReflection.addEventListener("input", (e)=>{ state.scReflection = e.target.value; });
+    scReflection.addEventListener("blur", ()=>{ saveState(); });
+  }
+  const scContinue = document.getElementById("btn-sc-continue");
+  if(scContinue) scContinue.addEventListener("click", ()=>{
+    state.step = "miedos-teoria";
+    render(); window.scrollTo(0,0); saveState();
+  });
+
+  // ---- Miedos y Autoestima ----
+  app.querySelectorAll("[data-miedos-pattern]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const v = el.getAttribute("data-miedos-pattern");
+      state.miedosPattern = (state.miedosPattern===v) ? null : v;
+      render(); saveState();
+    });
+  });
+  const miedosContinue1 = document.getElementById("btn-miedos-continue1");
+  if(miedosContinue1) miedosContinue1.addEventListener("click", ()=>{
+    state.step = "miedos-practica";
+    render(); window.scrollTo(0,0); saveState();
+  });
+  const miedosBackTeoria = document.getElementById("btn-miedos-back-teoria");
+  if(miedosBackTeoria) miedosBackTeoria.addEventListener("click", ()=>{
+    state.step = "miedos-teoria";
+    render(); window.scrollTo(0,0);
+  });
+  const miedosContinue2 = document.getElementById("btn-miedos-continue2");
+  if(miedosContinue2) miedosContinue2.addEventListener("click", ()=>{
+    state.step = "resumen-final";
+    render(); window.scrollTo(0,0); saveState();
+  });
+  const miedosBackPractica = document.getElementById("btn-miedos-back-practica");
+  if(miedosBackPractica) miedosBackPractica.addEventListener("click", ()=>{
+    state.step = "miedos-practica";
+    render(); window.scrollTo(0,0);
+  });
+
+  const autoestimaSlider = document.getElementById("autoestima-slider");
+  if(autoestimaSlider){
+    autoestimaSlider.addEventListener("input", (e)=>{
+      const v = parseInt(e.target.value);
+      state.miedosAutoestimaSlider = v;
+      const miedo = 11 - v;
+      document.getElementById("autoestima-value").textContent = v+"/10";
+      document.getElementById("miedo-value").textContent = miedo+"/10";
+      document.getElementById("miedo-fill").style.width = (miedo*10)+"%";
+      document.getElementById("miedo-caption").textContent = miedoLabel(v);
+      autoestimaSlider.style.setProperty("--pct", (v/10*100)+"%");
+    });
+    autoestimaSlider.addEventListener("change", saveState);
+  }
+  const noPuedoEl = document.getElementById("miedos-no-puedo");
+  if(noPuedoEl){
+    noPuedoEl.addEventListener("input", (e)=>{
+      state.miedosNoPuedo = e.target.value;
+      const preview = reencuadreNoPuedo(e.target.value);
+      const box = document.getElementById("reframe-no-puedo");
+      document.getElementById("reframe-no-puedo-text").textContent = preview;
+      box.classList.toggle("show", !!preview);
+    });
+    noPuedoEl.addEventListener("blur", saveState);
+  }
+  const tengoQueEl = document.getElementById("miedos-tengo-que");
+  if(tengoQueEl){
+    tengoQueEl.addEventListener("input", (e)=>{
+      state.miedosTengoQue = e.target.value;
+      const preview = reencuadreTengoQue(e.target.value);
+      const box = document.getElementById("reframe-tengo-que");
+      document.getElementById("reframe-tengo-que-text").textContent = preview;
+      box.classList.toggle("show", !!preview);
+    });
+    tengoQueEl.addEventListener("blur", saveState);
+  }
+  const idealSelfEl = document.getElementById("miedos-ideal-self");
+  if(idealSelfEl){
+    idealSelfEl.addEventListener("input", (e)=>{ state.miedosIdealSelf = e.target.value; });
+    idealSelfEl.addEventListener("blur", saveState);
+  }
+
+  const restartBtn = document.getElementById("btn-restart");
+  if(restartBtn) restartBtn.addEventListener("click", ()=>{
+    state = { step:"intro", areaIndex:0, ratings:Array(8).fill(5), touched:Array(8).fill(false), notes:Array(8).fill(""), answers:Array(8).fill(null).map(()=>[0,0,0,0]), sliderTouched:Array(8).fill(false), expanded:{}, checked:{}, modalArea:null, reachedResults:false, savedBanner:null, scRatings: scDefaultRatings(), scReflection: "", scPrevStep: "intro", miedosPattern: null, miedosNoPuedo: "", miedosTengoQue: "", miedosIdealSelf: "", miedosAutoestimaSlider: 5 };
+    clearSavedProgress();
+    render();
+    window.scrollTo(0,0);
+  });
+}
+
+function svgStringToPngDataUrl(svgString, size, scale){
+  return new Promise((resolve,reject)=>{
+    let dataUri;
+    try{
+      const base64 = btoa(unescape(encodeURIComponent(svgString)));
+      dataUri = "data:image/svg+xml;base64,"+base64;
+    }catch(e){
+      reject(new Error("No se pudo preparar la rueda para exportar."));
+      return;
+    }
+    const img = new Image();
+    img.onload = function(){
+      const canvas = document.createElement("canvas");
+      canvas.width = size*scale; canvas.height = size*scale;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#FAF7F1";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      resolve(canvas.toDataURL("image/png"));
+    };
+    img.onerror = ()=>{ reject(new Error("No se pudo dibujar la rueda.")); };
+    img.src = dataUri;
+  });
+}
+
+function downloadWheelPNG(){
+  const svgString = buildWheelSVG(state.ratings, {size:640});
+  svgStringToPngDataUrl(svgString, 640, 2).then(dataUrl=>{
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = "mi-rueda-de-la-vida.png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }).catch(()=>{ alert("No se pudo generar la imagen. Intenta de nuevo."); });
+}
+
+function pad2(n){ return String(n).padStart(2,"0"); }
+
+function hexToRgb(hex){
+  const h = hex.replace("#","");
+  const bigint = parseInt(h.length===3 ? h.split("").map(c=>c+c).join("") : h, 16);
+  return [(bigint>>16)&255, (bigint>>8)&255, bigint&255];
+}
+
+function buildPrintableReportHTML(){
+  const today = new Date();
+  const dateStr = `${pad2(today.getDate())}/${pad2(today.getMonth()+1)}/${today.getFullYear()}`;
+  const wheelSvg = buildWheelSVG(state.ratings, {size:320});
+  const avg = (state.ratings.reduce((s,v)=>s+v,0)/state.ratings.length).toFixed(1);
+
+  const areasRows = AREAS.map((a,i)=>{
+    const note = (state.notes[i]||"").trim();
+    return `
+      <tr><td class="pr-num">${i+1}</td><td>${a.name}</td><td class="pr-val">${state.ratings[i]}/10</td></tr>
+      ${note ? `<tr><td></td><td colspan="2" class="pr-note">"${note}"</td></tr>` : ""}
+    `;
+  }).join("");
+
+  const rankedAreas = AREAS.map((a,i)=>({a,i,v:state.ratings[i]})).sort((x,y)=>x.v-y.v);
+  const planBlocks = rankedAreas.map(({a,i})=>{
+    const checkedSet = state.checked[i] || {};
+    const checkedActions = (a.actions||[]).filter((_,ai)=>checkedSet[ai]);
+    if(checkedActions.length===0) return "";
+    return `
+      <div class="pr-block">
+        <div class="pr-h3">${a.name} — ${state.ratings[i]}/10</div>
+        <ul class="pr-actions">${checkedActions.map(act=>`<li>${act}</li>`).join("")}</ul>
+      </div>`;
+  }).join("");
+
+  const scGroupsHTML = scGroupedConcepts().map(g=>{
+    const rows = g.items.map(c=>{
+      const val = state.scRatings[c.id]||0;
+      return `<tr><td class="pr-num">${c.num}</td><td>${c.label}</td><td class="pr-val">${val>0?val+"/10":"—"}</td></tr>`;
+    }).join("");
+    return `<div class="pr-block"><div class="pr-h3">${g.area.name}</div><table class="pr-table"><tbody>${rows}</tbody></table></div>`;
+  }).join("");
+
+  const scAvg = scAverage();
+  const scReflectionText = (state.scReflection||"").trim();
+
+  const miedosBlocks = [
+    {label:'"No puedo ______ porque tengo miedo a fallar."', val:state.miedosNoPuedo},
+    {label:'"Tengo que ______ porque temo el rechazo o la crítica."', val:state.miedosTengoQue},
+    {label:"¿Qué tipo de persona quieres ser?", val:state.miedosIdealSelf}
+  ].filter(b=>(b.val||"").trim()).map(b=>`
+    <div class="pr-block">
+      <div class="pr-h3">${b.label}</div>
+      <p style="font-size:12.5px;margin:0;">${(b.val||"").trim()}</p>
+    </div>`).join("");
+
+  return `
+    <div class="pr-page">
+      <div class="pr-header">
+        <p class="pr-title">Eleva tus Estándares — Mi Auditoría Completa</p>
+        <p class="pr-subtitle">Rueda de la Vida · El Espejo Interior · Miedos y Autoestima</p>
+        <p class="pr-date">${dateStr}</p>
+      </div>
+
+      <div class="pr-h2">Tu Rueda de la Vida</div>
+      <div class="pr-wheel">${wheelSvg}</div>
+      <div class="pr-avg">Promedio general: <b>${avg} / 10</b></div>
+      <table class="pr-table"><tbody>${areasRows}</tbody></table>
+
+      ${planBlocks ? `<div class="pr-h2">Tu plan de acción</div>${planBlocks}` : ""}
+
+      <div class="pr-h2">El Espejo Interior — tu autoconcepto</div>
+      <p class="pr-avg">Claridad general: <b>${scAvg>0?scAvg.toFixed(1):"—"} / 10</b> — ${scClarityLabel(scAvg)}</p>
+      ${scGroupsHTML}
+      ${scReflectionText ? `<p class="pr-quote">Tu reflexión: "${scReflectionText}"</p>` : ""}
+
+      <div class="pr-h2">Miedos y Autoestima</div>
+      <p style="font-size:12.5px;">${miedosPatternText(state.miedosPattern)}</p>
+      ${miedosBlocks}
+
+      <div class="pr-h2">Tu conclusión</div>
+      <div class="pr-conclusion">${buildConclusionText()}</div>
+
+      <p class="pr-footer">Generado con "Eleva tus Estándares — El precio del crecimiento"</p>
+    </div>`;
+}
+
+function buildFullReportDocumentHTML(){
+  const reportHTML = buildPrintableReportHTML();
+  return `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Auditoría Completa</title>
+<style>
+  *{box-sizing:border-box;}
+  body{ margin:0; padding:24px 16px 60px; background:#FAF7F1; }
+  .pr-page{
+    font-family: Georgia, "Times New Roman", serif;
+    color:#241A33;
+    max-width:720px;
+    margin:0 auto;
+    padding:20px 0;
+  }
+  .pr-header{ text-align:center; margin-bottom:28px; }
+  .pr-title{ font-size:26px; font-weight:700; margin:0 0 4px; }
+  .pr-subtitle{ font-size:13px; color:#6B5F80; }
+  .pr-date{ font-size:11px; color:#9A8FAE; margin-top:4px; }
+  .pr-h2{
+    font-size:18px; font-weight:700; color:#5B3E8C;
+    border-bottom:1.5px solid #DCD3E8; padding-bottom:6px;
+    margin:30px 0 14px;
+    break-after:avoid; page-break-after:avoid;
+  }
+  .pr-h3{ font-size:14px; font-weight:700; margin:16px 0 6px; }
+  .pr-wheel{ text-align:center; margin:10px 0 18px; }
+  .pr-wheel svg{ width:280px; height:280px; }
+  .pr-avg{ text-align:center; font-size:13px; margin-bottom:6px; }
+  .pr-table{ width:100%; border-collapse:collapse; font-size:12.5px; margin-bottom:10px; }
+  .pr-table td{ padding:6px 4px; border-bottom:1px solid #EDE7DC; vertical-align:top; }
+  .pr-table td.pr-num{ width:24px; color:#B4863C; font-weight:700; }
+  .pr-table td.pr-val{ width:50px; text-align:right; font-weight:700; }
+  .pr-note{ font-size:11.5px; color:#6B5F80; font-style:italic; margin:2px 0 8px 24px; }
+  .pr-block{ margin-bottom:14px; break-inside:avoid; page-break-inside:avoid; }
+  .pr-actions{ margin:4px 0 14px 20px; padding:0; font-size:12px; }
+  .pr-actions li{ margin-bottom:3px; }
+  .pr-conclusion{ font-size:13px; line-height:1.7; background:#F7F4FB; border-radius:8px; padding:16px 18px; margin-top:8px; }
+  .pr-quote{ font-style:italic; color:#5B3E8C; font-size:12.5px; margin:6px 0 10px; }
+  .pr-footer{ text-align:center; font-size:10.5px; color:#B0A8C0; margin-top:30px; }
+  .pr-toolbar{
+    max-width:720px; margin:0 auto 18px; padding:14px 18px;
+    background:#241A33; color:#F6F0E4; border-radius:10px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    font-family:-apple-system,Segoe UI,Roboto,sans-serif; flex-wrap:wrap;
+  }
+  .pr-toolbar p{ margin:0; font-size:12.5px; color:#D8CFEA; }
+  .pr-toolbar button{
+    background:#C9A24B; color:#241A33; border:none; border-radius:8px;
+    padding:10px 18px; font-size:13.5px; font-weight:700; cursor:pointer;
+    font-family:inherit;
+  }
+  @media print{
+    .pr-toolbar{ display:none; }
+    body{ background:#fff; padding:0; }
+    @page{ margin: 18mm 14mm; }
+  }
+</style>
+</head>
+<body>
+  <div class="pr-toolbar">
+    <p>Presiona el botón, o usa Ctrl+P (Cmd+P en Mac), y elige "Guardar como PDF" como destino.</p>
+    <button onclick="window.print()">Imprimir / Guardar como PDF</button>
+  </div>
+  ${reportHTML}
+</body>
+</html>`;
+}
+
+function printFullReport(triggerEl){
+  const originalText = triggerEl ? triggerEl.textContent : "";
+  if(triggerEl){ triggerEl.textContent = "Preparando…"; triggerEl.disabled = true; }
+  try{
+    const fullDoc = buildFullReportDocumentHTML();
+    const blob = new Blob([fullDoc], {type:"text/html"});
+    const url = URL.createObjectURL(blob);
+    let win = null;
+    try{ win = window.open(url, "_blank"); }catch(e){ win = null; }
+
+    if(win){
+      setTimeout(()=>{ try{ win.focus(); win.print(); }catch(e){} }, 400);
+    } else {
+      // Popup blocked: fall back to a direct file download the person can open manually.
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mi-auditoria-completa.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      alert('Tu navegador bloqueó la ventana emergente, así que descargamos tu reporte como archivo. Ábrelo (doble clic) y usa Ctrl+P o Cmd+P para guardarlo como PDF.');
+    }
+    setTimeout(()=>{ URL.revokeObjectURL(url); }, 120000);
+  }catch(err){
+    alert("No se pudo preparar el reporte. Intenta de nuevo." + (err && err.message ? (" ("+err.message+")") : ""));
+  }finally{
+    if(triggerEl){ triggerEl.textContent = originalText; triggerEl.disabled = false; }
+  }
+}
+
+async function init(){
+  const saved = await loadSavedProgress();
+  if(saved && saved.lastSaved){
+    state.savedBanner = {lastSaved:saved.lastSaved};
+  }
+  render();
+}
+
+document.addEventListener("keydown", (e)=>{
+  if(e.key==="Escape" && state.modalArea!==null){
+    state.modalArea = null;
+    render();
+  }
+});
+
+init();
+</script>
+</body>
+</html>
